@@ -1,0 +1,38 @@
+<!doctype html><html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Barbería Navaja · Agenda de citas (demo)</title><meta name="description" content="Demo de agenda de citas online, hecha por Lakes Soluciones.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="robots" content="noindex"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{--ink:#14110F;--bg:#F6F1EA;--gold:#C8963E;--muted:#6D645A;--w:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0;letter-spacing:-.02em}.lk{background:#07080D;color:#fff;font:500 13px "Geist Mono",monospace;display:flex;justify-content:space-between;gap:12px;padding:10px max(16px,4vw)}.lk a:last-child{color:#FF4D1F}.lk a:hover{text-decoration:underline}
+.hd{background:var(--ink);color:#fff;padding:40px 20px 56px;text-align:center}.hd h1{font-size:clamp(30px,5vw,48px)}.hd p{color:#BDB3A6;margin:8px 0 0}.hd span{color:var(--gold)}
+.w{max-width:720px;margin:-32px auto 60px;padding:0 16px}.box{background:var(--w);border-radius:22px;padding:24px;box-shadow:0 24px 60px -30px rgba(20,17,15,.5)}
+.steps{display:flex;gap:6px;margin-bottom:20px}.steps i{flex:1;height:4px;border-radius:2px;background:#E8E0D5}.steps i.on{background:var(--gold)}
+h2{font-size:22px;margin-bottom:14px}.opts{display:grid;gap:10px}
+.o{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;padding:16px;border:1.5px solid #E8E0D5;border-radius:14px;background:#fff;font:inherit;cursor:pointer;transition:.15s}
+.o:hover{border-color:var(--gold)}.o[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}.o small{opacity:.7;display:block}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px;margin-bottom:18px}.days .o{flex-direction:column;gap:2px;padding:12px 6px;text-align:center}
+.hrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}.hrs .o{justify-content:center;padding:12px}.o:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+input{width:100%;height:48px;border:1.5px solid #E8E0D5;border-radius:12px;padding:0 14px;font:inherit;margin-bottom:10px}
+.nav{display:flex;justify-content:space-between;margin-top:22px}.b{height:48px;padding:0 24px;border-radius:99px;border:0;font:600 16px Inter;cursor:pointer;background:var(--gold);color:var(--ink)}.b:hover{background:#B5852F}.b.g{background:transparent;color:var(--muted)}.b:disabled{opacity:.35;cursor:default}
+.sum{background:var(--bg);border-radius:14px;padding:16px;margin-bottom:14px;line-height:1.8}
+.note{font:500 12px "Geist Mono";color:var(--muted);text-align:center;margin:16px 0 0}
+</style></head><body>
+<div class="lk"><a href="https://lakessoluciones.cl/#demos">← Demo hecha por lakes_</a><a href="https://lakessoluciones.cl/">Quiero algo así →</a></div>
+<header class="hd"><h1>Barbería <span>Navaja</span></h1><p>Reserva tu hora en 30 segundos. Demo de agenda de citas.</p></header>
+<main class="w"><div class="box"><div class="steps" id="st"><i></i><i></i><i></i><i></i></div><div id="v"></div><div class="nav"><button class="b g" id="bk">Atrás</button><button class="b" id="nx">Continuar</button></div></div>
+<p class="note">Demo: la reserva es simulada. En producción, se conecta a Cal.com o a tu propio calendario y envía correos de confirmación.</p></main>
+<script>
+const S=[["Corte clásico",12000,"30 min"],["Corte + barba",18000,"50 min"],["Barba",8000,"20 min"]],H=["10:00","11:00","12:00","15:00","16:00","17:00","18:00"];
+const days=[];for(let i=1,d=new Date();days.length<8;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(x.getDay())days.push(x)}
+const fd=d=>d.toLocaleDateString("es-CL",{weekday:"short",day:"numeric",month:"short"}),clp=n=>"$"+n.toLocaleString("es-CL");
+let s=0,sv=null,dy=null,hr=null,nm="",em="";const busy=d=>H.map((h,i)=>(d.getDate()*7+i*3)%5==0);
+function draw(){[...st.children].forEach((e,i)=>e.classList.toggle("on",i<=s));bk.style.visibility=s&&s<3?"visible":"hidden";nx.style.display=s==3?"none":"";
+nx.textContent=s==2?"Confirmar":"Continuar";nx.disabled=(s==0&&sv==null)||(s==1&&(dy==null||hr==null))||false;
+if(s==0)v.innerHTML='<h2>¿Qué te hacemos?</h2><div class="opts">'+S.map((x,i)=>'<button class="o" aria-pressed="'+(sv==i)+'" data-s="'+i+'"><span>'+x[0]+'<small>'+x[2]+'</small></span><b>'+clp(x[1])+'</b></button>').join("")+'</div>';
+if(s==1){const b=dy!=null?busy(days[dy]):[];v.innerHTML='<h2>Elige día y hora</h2><div class="days">'+days.map((d,i)=>'<button class="o" aria-pressed="'+(dy==i)+'" data-d="'+i+'">'+fd(d)+'</button>').join("")+'</div>'+(dy!=null?'<div class="hrs">'+H.map((h,i)=>'<button class="o" aria-pressed="'+(hr==i)+'" data-h="'+i+'"'+(b[i]?" disabled":"")+'>'+h+'</button>').join("")+'</div>':'<p style="color:var(--muted)">Primero elige un día.</p>')}
+if(s==2)v.innerHTML='<h2>Tus datos</h2><div class="sum"><b>'+S[sv][0]+'</b> · '+clp(S[sv][1])+'<br>'+fd(days[dy])+' a las '+H[hr]+'</div><input id="n" placeholder="Nombre" value="'+nm+'"><input id="e" type="email" placeholder="Correo" value="'+em+'"><p id="er" role="alert" style="color:#B3341A;margin:0;font-size:14px"></p>';
+if(s==3)v.innerHTML='<div style="text-align:center;padding:20px 0"><h2>¡Hora reservada, '+nm+'!</h2><p style="color:var(--muted)">'+S[sv][0]+' · '+fd(days[dy])+' a las '+H[hr]+'.<br>Te enviaríamos la confirmación a '+em+' y un recordatorio el día anterior.</p><button class="b" onclick="s=0;sv=dy=hr=null;draw()">Reservar otra</button></div>'}
+v.onclick=e=>{const d=e.target.closest("[data-s],[data-d],[data-h]");if(!d)return;const k=d.dataset;if(k.s!=null)sv=+k.s;if(k.d!=null){dy=+k.d;hr=null}if(k.h!=null)hr=+k.h;draw()};
+nx.onclick=()=>{if(s==2){nm=n.value.trim();em=e.value.trim();if(!nm||!/^\S+@\S+\.\S+$/.test(em)){er.textContent="Escribe tu nombre y un correo válido.";return}}s++;draw()};bk.onclick=()=>{if(s==2){nm=n.value;em=e.value}s--;draw()};draw();
+</script></body></html>

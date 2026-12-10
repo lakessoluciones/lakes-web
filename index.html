@@ -270,6 +270,12 @@ span.cur{display:inline-block!important;font-size:inherit!important;width:.42em;
 .work{grid-template-columns:repeat(3,1fr)}
 @media (max-width:900px){.work{grid-template-columns:1fr}}
 .work .tile .visual,.work .tile:nth-child(2) .visual{aspect-ratio:4/3}
+.demos{grid-template-columns:repeat(4,1fr)!important}
+@media (max-width:1000px){.demos{grid-template-columns:repeat(2,1fr)!important}}
+@media (max-width:600px){.demos{grid-template-columns:1fr!important}}
+a.tile{color:inherit}
+.demos .go{font-family:var(--f-mono);font-size:13px;letter-spacing:.04em;color:var(--ink)}
+.demos .tile:hover .go{color:var(--orange)}
 .v-mono{display:grid;place-items:center}
 .v-mono b{font-family:var(--f-display);font-weight:500;font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;color:var(--white);padding:0 24px;text-align:center}
 .v-sky{background:linear-gradient(150deg,var(--sky),var(--blue) 75%)}
@@ -293,7 +299,7 @@ span.cur{display:inline-block!important;font-size:inherit!important;width:.42em;
 <nav class="nav" id="nav" aria-label="Principal">
   <div class="nav-in">
     <a class="logo" href="#inicio"><svg width="26" height="26" aria-hidden="true"><use href="#iso"/></svg><span class="lkw">lakes<span class="cur" aria-hidden="true"></span></span></a>
-    <div class="nav-links"><a href="#servicios">Servicios</a><a href="#trabajo">Proyectos</a><a href="#proceso">Proceso</a><a href="#sobre-mi">Sobre mí</a></div>
+    <div class="nav-links"><a href="#servicios">Servicios</a><a href="#trabajo">Proyectos</a><a href="#demos">Demos</a><a href="#proceso">Proceso</a><a href="#sobre-mi">Sobre mí</a></div>
     <a class="nav-cta" href="#contacto">Hablemos <span class="arr" aria-hidden="true">↗</span></a>
   </div>
 </nav>
@@ -390,6 +396,38 @@ span.cur{display:inline-block!important;font-size:inherit!important;width:.42em;
   </div>
 </section>
 
+<section id="demos" class="rule">
+  <div class="wrap">
+    <div class="sec-top"><h2>Demos para probar</h2><span class="label">Demos</span></div>
+    <p style="color:var(--muted);max-width:60ch;margin-bottom:28px">Cuatro ejemplos funcionando, con negocios ficticios, para que veas qué puedo construir para el tuyo. Haz clic y pruébalos.</p>
+    <div class="work demos">
+      <a class="tile" href="https://tienda.lakessoluciones.cl" target="_blank" rel="noopener">
+        <div class="visual v-blue v-mono"><b>Tienda online</b></div>
+        <h3>Tienda online</h3>
+        <p>Catálogo, carrito y pago simulado.</p>
+        <span class="go">Ver demo ↗</span>
+      </a>
+      <a class="tile" href="https://onepage.lakessoluciones.cl" target="_blank" rel="noopener">
+        <div class="visual v-sky v-mono"><b>Sitio de una página</b></div>
+        <h3>Sitio de una página</h3>
+        <p>Todo tu negocio en una sola página.</p>
+        <span class="go">Ver demo ↗</span>
+      </a>
+      <a class="tile" href="https://landing.lakessoluciones.cl" target="_blank" rel="noopener">
+        <div class="visual v-ink v-mono"><b>Landing de captación</b></div>
+        <h3>Landing de captación</h3>
+        <p>Un mensaje y un formulario que convierte.</p>
+        <span class="go">Ver demo ↗</span>
+      </a>
+      <a class="tile" href="https://agenda.lakessoluciones.cl" target="_blank" rel="noopener">
+        <div class="visual v-blue v-mono"><b>Agenda de citas</b></div>
+        <h3>Agenda de citas</h3>
+        <p>Tus clientes reservan solos, a cualquier hora.</p>
+        <span class="go">Ver demo ↗</span>
+      </a>
+    </div>
+  </div>
+</section>
 <div class="wrap" id="sobre-mi">
   <div class="panel about">
     <div class="light" aria-hidden="true"><i></i><i></i><i></i></div>

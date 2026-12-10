@@ -1,0 +1,38 @@
+<!doctype html><html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contapyme · Landing de captación (demo)</title><meta name="description" content="Demo de landing para captar contactos, hecha por Lakes Soluciones.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="robots" content="noindex"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{--ink:#10131C;--g:#0F9D6B;--gd:#0A6F4C;--bg:#fff;--soft:#F1F7F4;--muted:#5A6570;--or:#FF8A1F}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--bg);font:500 17px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0;letter-spacing:-.02em}.lk{background:#07080D;color:#fff;font:500 13px "Geist Mono",monospace;display:flex;justify-content:space-between;gap:12px;padding:10px max(16px,4vw)}.lk a:last-child{color:#FF4D1F}.lk a:hover{text-decoration:underline}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;height:64px}.logo{font:600 22px "Space Grotesk";color:var(--gd)}
+.hero{background:var(--soft);padding:56px 0 64px}.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.tag{display:inline-block;background:#fff;border:1px solid #CFE5DB;border-radius:99px;padding:4px 14px;font:500 12px "Geist Mono";letter-spacing:.06em;text-transform:uppercase;color:var(--gd)}
+h1{font-size:clamp(34px,5vw,56px);line-height:1.05;margin:16px 0}.lead{color:var(--muted);max-width:46ch}
+ul.ck{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}ul.ck li::before{content:"✓";color:var(--g);font-weight:700;margin-right:10px}
+.form{background:#fff;border-radius:22px;padding:28px;box-shadow:0 24px 60px -30px rgba(15,157,107,.5);border:1px solid #CFE5DB}
+.form h2{font-size:24px}.form p{color:var(--muted);font-size:14px;margin:4px 0 16px}
+label{display:block;font-size:14px;margin-bottom:12px}input,select{display:block;width:100%;height:48px;margin-top:4px;border:1px solid #C9D6CF;border-radius:12px;padding:0 14px;font:inherit;background:#fff}
+input:focus,select:focus{outline:2px solid var(--g);border-color:transparent}
+button.go{width:100%;height:54px;border:0;border-radius:99px;background:var(--or);font:600 17px Inter;cursor:pointer;color:#10131C;transition:.2s}button.go:hover{background:#F27A0A;transform:translateY(-1px)}
+.err{color:#C0341A;font-size:13px;min-height:18px;margin:-6px 0 6px}.ok{display:none;text-align:center;padding:24px 0}.ok h2{margin-bottom:8px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:48px 0;text-align:center}.nums b{display:block;font:600 40px "Space Grotesk";color:var(--g)}.nums span{color:var(--muted);font-size:15px}
+.tes{background:var(--ink);color:#fff;padding:56px 0}.tes blockquote{margin:0;font:500 clamp(20px,3vw,30px)/1.3 "Space Grotesk";max-width:30ch}.tes cite{display:block;margin-top:16px;color:#9FB0BA;font-style:normal;font-size:15px}
+footer{padding:28px 20px;text-align:center;color:var(--muted);font-size:14px}
+@media(max-width:820px){.hg{grid-template-columns:1fr}}
+</style></head><body>
+<div class="lk"><a href="https://lakessoluciones.cl/#demos">← Demo hecha por lakes_</a><a href="https://lakessoluciones.cl/">Quiero algo así →</a></div>
+<div class="w top"><span class="logo">Contapyme</span><span style="font-size:14px;color:var(--muted)">Contabilidad para pymes</span></div>
+<header class="hero"><div class="w hg"><div><span class="tag">Primera asesoría gratis</span><h1>Deja de pelear con el SII. Nosotros llevamos tu contabilidad.</h1><p class="lead">Landing de captación: un mensaje, una acción. Esta es una demo con datos ficticios.</p>
+<ul class="ck"><li>Declaraciones de IVA y renta al día</li><li>Un contador asignado, no un call center</li><li>Desde $39.990 al mes, sin permanencia</li></ul></div>
+<div class="form" id="box"><form id="f" novalidate><h2>Agenda tu asesoría gratis</h2><p>Te respondemos en menos de 24 horas.</p>
+<label>Nombre<input name="n" autocomplete="name" required></label><label>Correo<input name="e" type="email" autocomplete="email" required></label>
+<label>¿Qué necesitas?<select name="s"><option>Llevar mi contabilidad</option><option>Iniciar actividades</option><option>Ordenar mis impuestos</option></select></label>
+<p class="err" id="er" role="alert"></p><button class="go">Quiero mi asesoría gratis</button></form>
+<div class="ok" id="ok"><h2>¡Gracias, listo!</h2><p style="color:var(--muted)">Simulado: nada se envió. En una landing real, este contacto llegaría a tu correo, planilla o CRM, y se mediría con analítica.</p></div></div></div></header>
+<div class="w nums"><div><b>+320</b><span>pymes atendidas</span></div><div><b>24 h</b><span>respuesta máxima</span></div><div><b>98%</b><span>declaraciones a tiempo</span></div></div>
+<section class="tes"><div class="w"><blockquote>“Por fin entiendo mis números. Ahora me ocupo de vender.”</blockquote><cite>Cliente de ejemplo · Pyme de servicios</cite></div></section>
+<footer>Demo de landing page · hecha por Lakes Soluciones · cifras y testimonio ficticios</footer>
+<script>f.onsubmit=e=>{e.preventDefault();const d=new FormData(f);if(!d.get("n").trim()){er.textContent="Escribe tu nombre.";return}if(!/^\S+@\S+\.\S+$/.test(d.get("e"))){er.textContent="Revisa tu correo.";return}f.style.display="none";ok.style.display="block"}</script>
+</body></html>
