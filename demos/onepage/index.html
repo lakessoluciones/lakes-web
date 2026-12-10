@@ -1,0 +1,42 @@
+<!doctype html><html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lavandería Burbuja · Sitio de una página (demo)</title><meta name="description" content="Demo de sitio de una sola página para un negocio local, hecha por Lakes Soluciones.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="robots" content="noindex"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{--ink:#0B2A3A;--bg:#F2FAFC;--teal:#13A3B8;--sun:#FFD45C;--muted:#4C6672;--w:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.55 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0;letter-spacing:-.02em}a{color:inherit;text-decoration:none}
+.lk{background:#07080D;color:#fff;font:500 13px "Geist Mono",monospace;display:flex;justify-content:space-between;gap:12px;padding:10px max(16px,4vw)}.lk a:last-child{color:#FF4D1F}.lk a:hover{text-decoration:underline}
+nav{position:sticky;top:0;background:rgba(242,250,252,.9);backdrop-filter:blur(10px);z-index:5;border-bottom:1px solid #D5E8EE}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}nav .w{display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{font:600 22px "Space Grotesk"}.logo i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--teal);margin-right:8px}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;font-size:15px}nav ul a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;transition:.2s}.btn:hover{background:var(--teal)}.btn.s{background:var(--sun);color:var(--ink)}.btn.s:hover{background:#F5C23A}
+.hero{padding:72px 0 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,68px);line-height:1.02}.hero p{color:var(--muted);max-width:44ch;margin:18px 0 28px}
+.bub{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#BFEAF2 55%,#13A3B8);position:relative;max-width:380px;margin:auto;width:100%;animation:f 6s ease-in-out infinite}
+.bub::after{content:"";position:absolute;width:28%;aspect-ratio:1;border-radius:50%;background:var(--sun);right:-4%;bottom:10%}
+@keyframes f{50%{transform:translateY(-10px)}}@media(prefers-reduced-motion:reduce){.bub{animation:none}}
+section{padding:64px 0}h2{font-size:clamp(28px,4vw,42px);margin-bottom:12px}.sub{color:var(--muted);max-width:52ch}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:32px}
+.c{background:var(--w);border-radius:20px;padding:24px;border:1px solid #D5E8EE}.c h3{font-size:20px}.c .p{font:600 28px "Space Grotesk";color:var(--teal);margin:10px 0 4px}.c p{margin:0;color:var(--muted);font-size:15px}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:32px}
+.st{padding:20px;border-left:3px solid var(--teal)}.st::before{counter-increment:s;content:"0" counter(s);font:500 13px "Geist Mono";color:var(--teal)}.st h3{font-size:19px}.st p{margin:4px 0 0;color:var(--muted);font-size:15px}
+.band{background:var(--ink);color:#fff;border-radius:28px;padding:48px 32px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.band p{color:#B9D6DF}.band dl{margin:0;display:grid;gap:10px;font-size:16px}.band dt{font:500 12px "Geist Mono";color:var(--sun);letter-spacing:.1em;text-transform:uppercase}.band dd{margin:0}
+details{background:#fff;border:1px solid #D5E8EE;border-radius:14px;padding:16px 20px;margin-top:10px}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;color:var(--muted)}
+footer{padding:32px 20px;text-align:center;color:var(--muted);font-size:14px}
+@media(max-width:780px){.hero,.band{grid-template-columns:1fr}nav ul{display:none}}
+</style></head><body>
+<div class="lk"><a href="https://lakessoluciones.cl/#demos">← Demo hecha por lakes_</a><a href="https://lakessoluciones.cl/">Quiero algo así →</a></div>
+<nav><div class="w"><a class="logo" href="#"><i></i>Lavandería Burbuja</a><ul><li><a href="#precios">Precios</a></li><li><a href="#como">Cómo funciona</a></li><li><a href="#faq">Preguntas</a></li><li><a href="#contacto">Contacto</a></li></ul><a class="btn" href="#contacto">Pedir retiro</a></div></nav>
+<header class="w hero"><div><h1>Tu ropa limpia, sin que pierdas el domingo.</h1><p>Retiramos en tu casa, lavamos, planchamos y devolvemos en 48 horas. Demo de un sitio de una página para un negocio local.</p><a class="btn s" href="#contacto">Pedir retiro gratis</a></div><div class="bub" role="img" aria-label="Burbuja"></div></header>
+<section id="precios"><div class="w"><h2>Precios claros</h2><p class="sub">Sin letra chica. Valores de ejemplo.</p>
+<div class="cards"><div class="c"><h3>Lavado por kilo</h3><div class="p">$2.500</div><p>Lavado, secado y doblado.</p></div><div class="c"><h3>Edredón</h3><div class="p">$9.990</div><p>Una plaza hasta king.</p></div><div class="c"><h3>Camisas</h3><div class="p">$1.800</div><p>Lavadas y planchadas.</p></div><div class="c"><h3>Plan mensual</h3><div class="p">$24.990</div><p>10 kilos y retiro incluido.</p></div></div></div></section>
+<section id="como"><div class="w"><h2>Así de simple</h2><div class="steps"><div class="st"><h3>Pides</h3><p>Por WhatsApp o con el formulario.</p></div><div class="st"><h3>Retiramos</h3><p>Pasamos por tu casa a la hora acordada.</p></div><div class="st"><h3>Lavamos</h3><p>Con productos hipoalergénicos.</p></div><div class="st"><h3>Entregamos</h3><p>En 48 horas, doblado y listo.</p></div></div></div></section>
+<section><div class="w"><div class="band"><div><h2>Dónde estamos</h2><p>Atendemos en toda la comuna y alrededores. Ejemplo de dirección y horarios.</p></div><dl><dt>Dirección</dt><dd>Av. Ejemplo 1234, local 2</dd><dt>Horario</dt><dd>Lunes a sábado, 9:00 a 19:00</dd><dt>WhatsApp</dt><dd>+56 9 1234 5678</dd></dl></div></div></section>
+<section id="faq"><div class="w"><h2>Preguntas frecuentes</h2><details><summary>¿Cuánto demoran?</summary><p>48 horas desde el retiro. Urgente en el día con recargo.</p></details><details><summary>¿Lavan ropa delicada?</summary><p>Sí, con programa especial. Avísanos al pedir.</p></details><details><summary>¿Cómo pago?</summary><p>Transferencia, tarjeta o efectivo al entregar.</p></details></div></section>
+<section id="contacto"><div class="w"><h2>Pide tu retiro</h2><p class="sub">Formulario de ejemplo: no se envía nada.</p>
+<form id="f" style="display:grid;gap:12px;max-width:480px;margin-top:20px"><input required placeholder="Nombre" style="height:48px;border-radius:12px;border:1px solid #BFD8E0;padding:0 14px;font:inherit"><input required placeholder="Dirección" style="height:48px;border-radius:12px;border:1px solid #BFD8E0;padding:0 14px;font:inherit"><button class="btn" style="border:0;cursor:pointer;justify-content:center">Pedir retiro</button><p id="m" role="status" style="color:var(--teal);font-weight:600;margin:0"></p></form></div></section>
+<footer>Demo de sitio de una página · hecha por Lakes Soluciones · datos ficticios</footer>
+<script>f.onsubmit=e=>{e.preventDefault();m.textContent="¡Listo! (Simulado) En un sitio real, el pedido te llegaría por correo o WhatsApp.";f.reset()}</script>
+</body></html>

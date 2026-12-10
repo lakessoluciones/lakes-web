@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ferretería Don Lucho · Tienda online (demo)</title>
+<meta name="description" content="Demo de tienda online con carrito, hecha por Lakes Soluciones. Es un ejemplo: no se vende nada.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{--ink:#07080D;--mist:#F3F4F6;--ash:#E2E4EA;--blue:#2E5FFF;--or:#FF4D1F;--muted:#5F6472;--yel:#FFC83D}
+*{box-sizing:border-box}body{margin:0;background:var(--mist);color:var(--ink);font:500 16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.lk{background:var(--ink);color:#fff;font:500 13px "Geist Mono",monospace;display:flex;justify-content:space-between;gap:12px;padding:10px max(16px,4vw)}
+.lk a:last-child{color:var(--or)}.lk a:hover{text-decoration:underline}
+header.top{background:var(--yel);border-bottom:3px solid var(--ink);position:sticky;top:0;z-index:5}
+.bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
+.brand{font:600 24px "Space Grotesk";letter-spacing:-.02em}.brand small{display:block;font:500 11px "Geist Mono";letter-spacing:.1em;text-transform:uppercase}
+.cartbtn{background:var(--ink);color:#fff;border:0;border-radius:99px;height:44px;padding:0 20px;display:flex;gap:10px;align-items:center}
+.cartbtn b{background:var(--or);color:var(--ink);border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px}
+.hero{max-width:1200px;margin:0 auto;padding:40px 16px 8px}.hero h1{font-size:clamp(32px,5vw,56px);line-height:1.05;letter-spacing:-.03em;max-width:14ch}
+.hero p{color:var(--muted);margin:12px 0 0;max-width:46ch}
+.filters{max-width:1200px;margin:24px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--ink);background:transparent;border-radius:99px;height:38px;padding:0 16px}.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+.grid{max-width:1200px;margin:20px auto 80px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:#fff;border-radius:18px;padding:12px;display:flex;flex-direction:column;border:1px solid var(--ash);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px -16px rgba(7,8,13,.35)}
+.img{aspect-ratio:4/3;border-radius:12px;display:grid;place-items:center;font:600 40px "Space Grotesk";color:rgba(7,8,13,.85);position:relative}
+.img span{position:absolute;left:10px;top:10px;font:500 11px "Geist Mono";background:#fff;border-radius:99px;padding:2px 10px;letter-spacing:.06em}
+.card h3{font-size:18px;margin:12px 4px 2px}.card .d{color:var(--muted);font-size:14px;margin:0 4px}
+.row{display:flex;justify-content:space-between;align-items:center;margin:14px 4px 4px}.price{font:600 20px "Space Grotesk"}
+.add{background:var(--or);border:0;border-radius:99px;height:40px;padding:0 16px;font-weight:600}.add:hover{background:#E03A0E}
+.ov{position:fixed;inset:0;background:rgba(7,8,13,.5);opacity:0;pointer-events:none;transition:.2s;z-index:9}.ov.on{opacity:1;pointer-events:auto}
+aside{position:fixed;right:0;top:0;bottom:0;width:min(420px,100%);background:#fff;z-index:10;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+aside.on{transform:none}aside header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--ash)}
+aside h2{font-size:22px}.x{border:0;background:var(--mist);border-radius:50%;width:36px;height:36px}
+.items{flex:1;overflow:auto;padding:8px 20px}.it{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ash)}
+.it .t{width:48px;height:48px;border-radius:10px}.it b{display:block;font-size:15px}.it small{color:var(--muted)}
+.q{display:flex;align-items:center;gap:6px;margin-top:4px}.q button{width:26px;height:26px;border-radius:50%;border:1px solid var(--ash);background:#fff}
+.foot{padding:18px 20px;border-top:1px solid var(--ash)}.tot{display:flex;justify-content:space-between;font:600 20px "Space Grotesk";margin-bottom:12px}
+.pay{width:100%;height:50px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-weight:600}.pay:hover{background:var(--blue)}.pay:disabled{opacity:.4;cursor:default}
+.empty{color:var(--muted);text-align:center;padding:48px 0}
+.ok{text-align:center;padding:40px 24px}.ok h2{font-size:26px;margin:8px 0}.ok p{color:var(--muted)}
+.note{font:500 12px "Geist Mono";color:var(--muted);text-align:center;margin-top:10px}
+footer{background:var(--ink);color:#fff;padding:28px 16px;text-align:center;font:500 13px "Geist Mono"}
+</style></head><body>
+<div class="lk"><a href="https://lakessoluciones.cl/#demos">← Demo hecha por lakes_</a><a href="https://lakessoluciones.cl/">Quiero algo así →</a></div>
+<header class="top"><div class="bar"><a class="brand" href="/">Ferretería Don Lucho<small>Tienda online · demo</small></a>
+<button class="cartbtn" id="open" aria-label="Abrir carrito">Carrito <b id="n">0</b></button></div></header>
+<section class="hero"><h1>Todo para tu obra, a un clic.</h1><p>Compra herramientas y materiales y retira hoy en tienda. Esta es una tienda de ejemplo: el carrito funciona, pero no se cobra nada.</p></section>
+<div class="filters" id="filters" role="group" aria-label="Categorías"></div>
+<main class="grid" id="grid"></main>
+<footer>Demo de tienda online · Lakes Soluciones · Los productos y precios son ficticios</footer>
+<div class="ov" id="ov"></div>
+<aside id="cart" aria-label="Carrito" aria-hidden="true"><header><h2>Tu carrito</h2><button class="x" id="close" aria-label="Cerrar">✕</button></header>
+<div class="items" id="items"></div><div class="foot"><div class="tot"><span>Total</span><span id="tot">$0</span></div><button class="pay" id="pay">Pagar (simulado)</button><p class="note">Aquí iría Webpay o MercadoPago.</p></div></aside>
+<script>
+const P=[
+["Taladro percutor 650 W","Herramientas",39990,"#FFC83D","TP"],["Martillo carpintero 16 oz","Herramientas",8990,"#67BAF4","MC"],
+["Set destornilladores 12 pzs","Herramientas",12990,"#FF4D1F","SD"],["Huincha de medir 8 m","Herramientas",4990,"#2E5FFF","HM"],
+["Pintura látex blanco 1 gl","Pinturas",15990,"#E2E4EA","PL"],["Rodillo profesional 23 cm","Pinturas",5490,"#FFC83D","RP"],
+["Brocha 3 pulgadas","Pinturas",2990,"#67BAF4","BR"],["Cinta de enmascarar 48 mm","Pinturas",1990,"#FF4D1F","CE"],
+["Caja tornillos 200 u.","Fijaciones",3990,"#2E5FFF","TO"],["Tarugos plásticos 100 u.","Fijaciones",2490,"#E2E4EA","TA"],
+["Candado 40 mm","Fijaciones",6990,"#FFC83D","CA"],["Cinta teflón x 3","Gasfitería",990,"#67BAF4","TF"],
+["Llave de paso 1/2\"","Gasfitería",5990,"#FF4D1F","LL"],["Alargador 5 m","Electricidad",7990,"#2E5FFF","AL"]];
+const $=s=>document.querySelector(s),clp=n=>"$"+n.toLocaleString("es-CL");let cat="Todos",cart=JSON.parse(localStorage.getItem("dl-cart")||"{}");
+const cats=["Todos",...new Set(P.map(p=>p[1]))];
+$("#filters").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c==cat}" data-c="${c}">${c}</button>`).join("");
+$("#filters").onclick=e=>{const c=e.target.dataset.c;if(!c)return;cat=c;[...$("#filters").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.c==c));draw()};
+function draw(){$("#grid").innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>cat=="Todos"||p[1]==cat).map(([p,i])=>`<article class="card"><div class="img" style="background:${p[3]}"><span>${p[1]}</span>${p[4]}</div><h3>${p[0]}</h3><p class="d">Retiro hoy en tienda</p><div class="row"><span class="price">${clp(p[2])}</span><button class="add" data-i="${i}">Agregar</button></div></article>`).join("")}
+$("#grid").onclick=e=>{const i=e.target.dataset.i;if(i==null)return;cart[i]=(cart[i]||0)+1;save();open(true)};
+function save(){localStorage.setItem("dl-cart",JSON.stringify(cart));render()}
+function render(){const ks=Object.keys(cart),n=ks.reduce((a,k)=>a+cart[k],0),t=ks.reduce((a,k)=>a+cart[k]*P[k][2],0);$("#n").textContent=n;$("#tot").textContent=clp(t);$("#pay").disabled=!n;
+$("#items").innerHTML=ks.length?ks.map(k=>`<div class="it"><div class="t" style="background:${P[k][3]}"></div><div><b>${P[k][0]}</b><small>${clp(P[k][2])}</small><div class="q"><button data-m="${k}">−</button>${cart[k]}<button data-p="${k}">+</button></div></div><b>${clp(P[k][2]*cart[k])}</b></div>`).join(""):'<p class="empty">Tu carrito está vacío.</p>'}
+$("#items").onclick=e=>{const d=e.target.dataset;if(d.p){cart[d.p]++}else if(d.m){if(--cart[d.m]<=0)delete cart[d.m]}else return;save()};
+function open(v){$("#cart").classList.toggle("on",v);$("#ov").classList.toggle("on",v);$("#cart").setAttribute("aria-hidden",!v)}
+$("#open").onclick=()=>open(true);$("#close").onclick=$("#ov").onclick=()=>open(false);document.onkeydown=e=>e.key=="Escape"&&open(false);
+$("#pay").onclick=()=>{cart={};save();$("#items").innerHTML='<div class="ok"><h2>¡Pedido recibido!</h2><p>Es una simulación: no se cobró nada. En una tienda real, aquí llegaría el correo de confirmación y el pedido a tu panel.</p></div>'};
+draw();render();
+</script></body></html>

@@ -1,0 +1,9 @@
+{
+  "name": "demo-onepage",
+  "compatibility_date": "2026-11-01",
+  "previews": {},
+  "assets": {
+    "directory": "./",
+    "not_found_handling": "404-page"
+  }
+}
