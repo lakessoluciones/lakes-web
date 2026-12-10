@@ -245,7 +245,24 @@ footer{padding-block:72px 40px}
 .bigmark{font-family:var(--f-display);font-weight:500;letter-spacing:-.05em;font-size:26px;line-height:1;color:var(--ink);margin-top:32px;display:flex;align-items:center;gap:10px}
 .bigmark svg{width:28px;height:28px;flex:none}
 .note{font-size:13px;color:var(--muted);margin-top:16px}
-@media (prefers-reduced-motion:reduce){*,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}.rv,.term-body p{opacity:1!important;transform:none!important}.progress{display:none}}
+
+/* Movimiento extra (el logo queda quieto) */
+.hero h1 .tc{display:inline-block;width:.5em;height:.09em;margin-left:.08em;background:var(--sky);border-radius:.045em;vertical-align:baseline;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.spot{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s ease;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(46,95,255,.28),transparent 60%)}
+.grid-dots.hot{opacity:.5;-webkit-mask-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#000,transparent);mask-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),#000,transparent);background-image:radial-gradient(rgba(103,186,244,.55) 1px,transparent 1px);opacity:0;transition:opacity .4s ease}
+.hero.hov .spot,.hero.hov .grid-dots.hot{opacity:1}
+.srow{position:relative}
+.srow::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s var(--ease)}
+.srow:hover::after,.srow:focus-visible::after{transform:scaleX(1)}
+.tile .visual{transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.tile:hover .visual{transform:translateY(-4px);box-shadow:0 18px 36px -18px rgba(16,26,122,.45)}
+.tile h3{position:relative;width:max-content;max-width:100%}
+.tile h3::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:var(--blue);transform:scaleX(0);transform-origin:0 50%;transition:transform .35s var(--ease)}
+.tile:hover h3::after{transform:scaleX(1)}
+.nav-links a.act{color:var(--white);background:rgba(255,255,255,.1)}
+.nav.on-light .nav-links a.act{color:var(--ink);background:rgba(46,95,255,.1)}
+@media (prefers-reduced-motion:reduce){.hero h1 .tc{animation:none}.spot,.grid-dots.hot{display:none}*,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}.rv,.term-body p{opacity:1!important;transform:none!important}.progress{display:none}}
 span.lkw{white-space:nowrap;font-family:inherit!important;font-weight:inherit!important;display:inline!important;font-size:inherit!important;margin:0!important;opacity:1!important;letter-spacing:inherit!important;text-transform:none!important}
 span.cur{display:inline-block!important;font-size:inherit!important;width:.42em;height:.09em;margin:0 0 0 .06em!important;padding:0!important;opacity:1!important;letter-spacing:0!important;background:#FF4D1F;border-radius:.045em;vertical-align:baseline}
 .logo{letter-spacing:-.04em}
@@ -280,9 +297,10 @@ span.cur{display:inline-block!important;font-size:inherit!important;width:.42em;
     <div class="light" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="grain" aria-hidden="true"></div>
     <div class="grid-dots" aria-hidden="true"></div>
+    <div class="grid-dots hot" aria-hidden="true"></div><div class="spot" aria-hidden="true"></div>
     <div class="hero-main">
     <div class="hero-body">
-      <h1>Software con los pies en la tierra para negocios <span>que no pueden parar</span></h1>
+      <h1>Software con los pies en la tierra para negocios <span>que no pueden parar</span><span class="tc" aria-hidden="true"></span></h1>
       <p class="sub">Desarrollo sitios web y sistemas a medida. Ingeniero en informática con 10 años detrás del mesón de una ferretería: entiendo tu negocio antes de escribir una línea de código.</p>
     </div>
     <div class="term" aria-hidden="true">
@@ -375,7 +393,7 @@ span.cur{display:inline-block!important;font-size:inherit!important;width:.42em;
       <span class="label">Sobre mí</span>
       <h2>Del mesón al código</h2>
       <p>Diez años en ferretería me enseñaron inventario, proveedores, clientes apurados y márgenes ajustados. Como ingeniero en informática y técnico en administración, hoy resuelvo esos mismos problemas con software.</p>
-      <div class="facts"><div><b>10 años</b><span>en retail y ferretería</span></div><div><b>IA</b><span>en todo el flujo, con Claude</span></div><div><b>100%</b><span>el código es tuyo</span></div></div>
+      <div class="facts"><div><b><span data-count="10">10</span> años</b><span>en retail y ferretería</span></div><div><b>IA</b><span>en todo el flujo, con Claude</span></div><div><b><span data-count="100">100</span>%</b><span>el código es tuyo</span></div></div>
       <div class="ctas"><a class="pill pill-cta" href="#contacto">Agenda una llamada <span class="arr">↗</span></a><a class="pill pill-glass" href="#proceso">Cómo trabajo</a></div>
     </div>
   </div>
@@ -440,6 +458,15 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"});
   document.querySelectorAll("main section .sec-top,.problems h3,.statement,.srow,.tile,.about-body,.step,.quote,.final>*").forEach((el,i)=>{el.classList.add("rv");el.style.setProperty("--d",(i%4)*.07+"s");io.observe(el)});
 }else{document.querySelectorAll(".rv").forEach(e=>e.classList.add("in"))}
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+  // Cifras que cuentan al entrar en pantalla
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,to=+el.dataset.count,t0=performance.now(),d=1100;(function f(t){const k=Math.min(1,(t-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}),{threshold:.6});
+  document.querySelectorAll("[data-count]").forEach(el=>{el.textContent="0";cio.observe(el)});
+  // Luz que sigue al mouse en el hero
+  if(matchMedia("(hover:hover)").matches){let raf=0,px=0,py=0;
+    hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();px=e.clientX-r.left;py=e.clientY-r.top;hero.classList.add("hov");if(!raf)raf=requestAnimationFrame(()=>{raf=0;hero.style.setProperty("--mx",px+"px");hero.style.setProperty("--my",py+"px")})});
+    hero.addEventListener("pointerleave",()=>hero.classList.remove("hov"));}
+}
 document.getElementById("y").textContent = new Date().getFullYear();
 </script>
 </body>
