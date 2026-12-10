@@ -276,6 +276,11 @@ span.cur{display:inline-block!important;font-size:inherit!important;width:.42em;
 .tile .tag{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .wa[hidden]{display:none}
 .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;z-index:10;background:var(--white);padding:8px 12px;border-radius:8px}
+.agenda{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(7,8,13,.7);backdrop-filter:blur(6px)}
+.agenda.open{display:flex}
+.agenda-box{position:relative;width:min(960px,100%);height:min(720px,100%);background:#fff;border-radius:16px;overflow:hidden}
+.agenda-box iframe{width:100%;height:100%;border:0}
+.agenda-x{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid var(--ash);background:#fff;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
 </style>
 </head>
 <body>
@@ -394,7 +399,7 @@ span.cur{display:inline-block!important;font-size:inherit!important;width:.42em;
       <h2>Del mesón al código</h2>
       <p>Diez años en ferretería me enseñaron inventario, proveedores, clientes apurados y márgenes ajustados. Como ingeniero en informática y técnico en administración, hoy resuelvo esos mismos problemas con software.</p>
       <div class="facts"><div><b><span data-count="10">10</span> años</b><span>en retail y ferretería</span></div><div><b>IA</b><span>en todo el flujo, con Claude</span></div><div><b><span data-count="100">100</span>%</b><span>el código es tuyo</span></div></div>
-      <div class="ctas"><a class="pill pill-cta" href="#contacto">Agenda una llamada <span class="arr">↗</span></a><a class="pill pill-glass" href="#proceso">Cómo trabajo</a></div>
+      <div class="ctas"><a class="pill pill-cta" data-agenda href="https://cal.com/benjamin-lagos-lh5ees/conversemos-de-tu-proyecto" target="_blank" rel="noopener">Agenda una llamada <span class="arr">↗</span></a><a class="pill pill-glass" href="#proceso">Cómo trabajo</a></div>
     </div>
   </div>
 </div>
@@ -427,11 +432,12 @@ span.cur{display:inline-block!important;font-size:inherit!important;width:.42em;
     <span class="label" style="color:rgba(255,255,255,.6)">Contacto</span>
     <h2>¿Tu negocio sigue en planillas?</h2>
     <p>Cuéntame qué necesitas y te respondo con una propuesta clara: qué conviene digitalizar primero, cuánto cuesta y en qué plazo.</p>
-    <div class="ctas" style="align-items:center"><a class="pill pill-cta" href="mailto:hablemos@lakessoluciones.cl?subject=Cotizaci%C3%B3n%20de%20proyecto">Cotiza tu proyecto <span class="arr">↗</span></a><a class="pill pill-glass wa" id="wa" hidden target="_blank" rel="noopener">WhatsApp</a><span class="mail">hablemos@lakessoluciones.cl</span></div>
+    <div class="ctas" style="align-items:center"><a class="pill pill-cta" data-agenda href="https://cal.com/benjamin-lagos-lh5ees/conversemos-de-tu-proyecto" target="_blank" rel="noopener">Agenda una llamada <span class="arr">↗</span></a><a class="pill pill-glass" href="mailto:hablemos@lakessoluciones.cl?subject=Cotizaci%C3%B3n%20de%20proyecto">Cotiza tu proyecto <span class="arr">↗</span></a><a class="pill pill-glass wa" id="wa" hidden target="_blank" rel="noopener">WhatsApp</a><span class="mail">hablemos@lakessoluciones.cl</span></div>
   </div>
 </div>
 </main>
 
+<div class="agenda" id="agenda" role="dialog" aria-modal="true" aria-label="Agendar una llamada"><div class="agenda-box"><button class="agenda-x" type="button" aria-label="Cerrar">×</button></div></div>
 <footer>
   <div class="wrap">
     <div class="fgrid">
@@ -468,6 +474,19 @@ if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
     hero.addEventListener("pointerleave",()=>hero.classList.remove("hov"));}
 }
 document.getElementById("y").textContent = new Date().getFullYear();
+
+// Agenda: abre Cal.com dentro de la página. Sin JS, el enlace abre Cal.com en otra pestaña.
+(function(){
+  const m=document.getElementById("agenda"), box=m.firstElementChild; let f;
+  const close=()=>{m.classList.remove("open");document.body.style.overflow=""};
+  document.querySelectorAll("[data-agenda]").forEach(a=>a.addEventListener("click",e=>{
+    e.preventDefault();
+    if(!f){f=document.createElement("iframe");f.title="Agenda de Lakes Soluciones";f.src="https://cal.com/benjamin-lagos-lh5ees/conversemos-de-tu-proyecto?embed=true&theme=light&layout=month_view";box.appendChild(f)}
+    m.classList.add("open");document.body.style.overflow="hidden";
+  }));
+  m.addEventListener("click",e=>{if(e.target===m||e.target.classList.contains("agenda-x"))close()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+})();
 </script>
 </body>
 </html>
