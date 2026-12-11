@@ -1,78 +1,315 @@
 <!doctype html>
 <html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ferretería Don Lucho · Tienda online (demo)</title>
-<meta name="description" content="Demo de tienda online con carrito, hecha por Lakes Soluciones. Es un ejemplo: no se vende nada.">
+<title>Ferretería Willy · Tienda online (demo)</title>
+<meta name="description" content="Demo de tienda online de ferretería con catálogo, ofertas y carrito, hecha por Lakes Soluciones. Es un ejemplo: no se vende nada.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">
 <style>
-:root{--ink:#07080D;--mist:#F3F4F6;--ash:#E2E4EA;--blue:#2E5FFF;--or:#FF4D1F;--muted:#5F6472;--yel:#FFC83D}
-*{box-sizing:border-box}body{margin:0;background:var(--mist);color:var(--ink);font:500 16px/1.5 Inter,system-ui,sans-serif}
-h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
-.lk{background:var(--ink);color:#fff;font:500 13px "Geist Mono",monospace;display:flex;justify-content:space-between;gap:12px;padding:10px max(16px,4vw)}
-.lk a:last-child{color:var(--or)}.lk a:hover{text-decoration:underline}
-header.top{background:var(--yel);border-bottom:3px solid var(--ink);position:sticky;top:0;z-index:5}
-.bar{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 16px}
-.brand{font:600 24px "Space Grotesk";letter-spacing:-.02em}.brand small{display:block;font:500 11px "Geist Mono";letter-spacing:.1em;text-transform:uppercase}
-.cartbtn{background:var(--ink);color:#fff;border:0;border-radius:99px;height:44px;padding:0 20px;display:flex;gap:10px;align-items:center}
-.cartbtn b{background:var(--or);color:var(--ink);border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px}
-.hero{max-width:1200px;margin:0 auto;padding:40px 16px 8px}.hero h1{font-size:clamp(32px,5vw,56px);line-height:1.05;letter-spacing:-.03em;max-width:14ch}
-.hero p{color:var(--muted);margin:12px 0 0;max-width:46ch}
-.filters{max-width:1200px;margin:24px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1.5px solid var(--ink);background:transparent;border-radius:99px;height:38px;padding:0 16px}.chip[aria-pressed=true]{background:var(--ink);color:#fff}
-.grid{max-width:1200px;margin:20px auto 80px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.card{background:#fff;border-radius:18px;padding:12px;display:flex;flex-direction:column;border:1px solid var(--ash);transition:transform .2s,box-shadow .2s}
-.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px -16px rgba(7,8,13,.35)}
-.img{aspect-ratio:4/3;border-radius:12px;display:grid;place-items:center;font:600 40px "Space Grotesk";color:rgba(7,8,13,.85);position:relative}
-.img span{position:absolute;left:10px;top:10px;font:500 11px "Geist Mono";background:#fff;border-radius:99px;padding:2px 10px;letter-spacing:.06em}
-.card h3{font-size:18px;margin:12px 4px 2px}.card .d{color:var(--muted);font-size:14px;margin:0 4px}
-.row{display:flex;justify-content:space-between;align-items:center;margin:14px 4px 4px}.price{font:600 20px "Space Grotesk"}
-.add{background:var(--or);border:0;border-radius:99px;height:40px;padding:0 16px;font-weight:600}.add:hover{background:#E03A0E}
-.ov{position:fixed;inset:0;background:rgba(7,8,13,.5);opacity:0;pointer-events:none;transition:.2s;z-index:9}.ov.on{opacity:1;pointer-events:auto}
-aside{position:fixed;right:0;top:0;bottom:0;width:min(420px,100%);background:#fff;z-index:10;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
-aside.on{transform:none}aside header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--ash)}
-aside h2{font-size:22px}.x{border:0;background:var(--mist);border-radius:50%;width:36px;height:36px}
-.items{flex:1;overflow:auto;padding:8px 20px}.it{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--ash)}
-.it .t{width:48px;height:48px;border-radius:10px}.it b{display:block;font-size:15px}.it small{color:var(--muted)}
-.q{display:flex;align-items:center;gap:6px;margin-top:4px}.q button{width:26px;height:26px;border-radius:50%;border:1px solid var(--ash);background:#fff}
-.foot{padding:18px 20px;border-top:1px solid var(--ash)}.tot{display:flex;justify-content:space-between;font:600 20px "Space Grotesk";margin-bottom:12px}
-.pay{width:100%;height:50px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-weight:600}.pay:hover{background:var(--blue)}.pay:disabled{opacity:.4;cursor:default}
-.empty{color:var(--muted);text-align:center;padding:48px 0}
-.ok{text-align:center;padding:40px 24px}.ok h2{font-size:26px;margin:8px 0}.ok p{color:var(--muted)}
-.note{font:500 12px "Geist Mono";color:var(--muted);text-align:center;margin-top:10px}
-footer{background:var(--ink);color:#fff;padding:28px 16px;text-align:center;font:500 13px "Geist Mono"}
+:root{--ink:#111214;--y:#FFC21A;--y2:#FFD65C;--blue:#0B4FA8;--paper:#fff;--wash:#F7F7F5;--line:#EBEBEB;--muted:#6B6E75;--red:#D93B1E}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.45 Inter,system-ui,sans-serif;letter-spacing:-.01em}
+h1,h2,h3,p{margin:0}a{color:inherit;text-decoration:none}button,input{font:inherit;letter-spacing:inherit;color:inherit}button{cursor:pointer}
+svg{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+/* barra Lakes */
+.lk{background:var(--ink);color:#fff;font:500 13px "Geist Mono",monospace;display:flex;justify-content:space-between;gap:12px;padding:10px max(16px,4vw);letter-spacing:0}
+.lk a:last-child{color:var(--y)}.lk a:hover{text-decoration:underline}
+/* franja info */
+.info{background:var(--wash);border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.info .wrap{display:flex;justify-content:space-between;gap:16px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.info b{color:var(--ink);font-weight:500}
+/* cabecera */
+header.top{background:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line)}
+.bar{display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center;padding-top:14px;padding-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.04em;line-height:1}
+.brand i{width:38px;height:38px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-style:normal;font-size:19px;color:var(--ink)}
+.brand small{display:block;font:500 10px "Geist Mono";letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.search{display:flex;max-width:560px;width:100%;margin:0 auto;background:var(--wash);border:1px solid var(--line);border-radius:99px;padding:4px 4px 4px 18px;align-items:center}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;height:36px}
+.search button{background:var(--ink);color:#fff;border:0;border-radius:99px;height:36px;padding:0 18px;font-weight:600}
+.cartbtn{background:var(--y);border:0;border-radius:99px;height:44px;padding:0 20px;display:flex;gap:10px;align-items:center;font-weight:600}
+.cartbtn b{background:var(--ink);color:#fff;border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px}
+.cartbtn:hover{background:var(--y2)}
+nav.cats{border-top:1px solid var(--line)}
+nav.cats .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.cats a{white-space:nowrap;padding:7px 16px;border-radius:99px;font-size:14px;font-weight:500}
+nav.cats a:hover{background:var(--wash)}nav.cats a.hot{background:var(--ink);color:var(--y)}
+/* hero */
+.hero{padding:28px 0 0}
+.hero .wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.hb{background:var(--y);border-radius:2px;display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:420px;padding:48px;overflow:hidden;position:relative}
+.tag{display:inline-block;font:500 12px "Geist Mono";letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--ink);border-radius:99px;padding:4px 12px}
+.hb h1{font-size:clamp(38px,5.2vw,64px);line-height:1;letter-spacing:-.045em;font-weight:800;margin:18px 0 14px}
+.hb p{max-width:34ch;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:99px;height:48px;padding:0 26px;font-weight:600;margin-top:26px}
+.btn:hover{background:#2a2c31}.btn.out{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}.btn.out:hover{background:var(--ink);color:#fff}
+.hb .art{display:grid;place-items:center}.hb .art svg,.wide .art svg{background:#fff;border-radius:50%;padding:9%;box-sizing:border-box}.hb .art svg{width:100%;max-width:380px;height:auto}
+.side{display:grid;gap:16px}
+.sb{border-radius:2px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;min-height:202px;position:relative;overflow:hidden}
+.sb.dark{background:var(--ink);color:#fff}.sb.blue{background:var(--blue);color:#fff}
+.sb h3{font-size:26px;line-height:1.05;letter-spacing:-.035em;font-weight:700;max-width:12ch}
+.sb .go{font-size:14px;font-weight:600;border-bottom:1.5px solid currentColor;align-self:flex-start;padding-bottom:1px}
+.sb svg{position:absolute;right:-8px;bottom:-8px;width:150px;height:auto;opacity:.95}
+/* beneficios */
+.perks{padding:16px 0 0}.perks .wrap{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin:0 auto;max-width:1200px;border-radius:2px}
+.perk{display:flex;gap:14px;align-items:center;padding:18px 22px;border-right:1px solid var(--line)}.perk:last-child{border:0}
+.perk svg{flex:none}.perk b{display:block;font-size:15px;font-weight:600}.perk span{font-size:13px;color:var(--muted)}
+/* secciones */
+section.sec{padding:64px 0 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.sh h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;letter-spacing:-.04em;font-weight:700}
+.sh p{color:var(--muted);font-size:15px;margin-top:4px}
+.arrows{display:flex;gap:8px}.arrows button{width:42px;height:42px;border-radius:50%;border:1px solid var(--ink);background:#fff;font-size:18px;line-height:1}.arrows button:hover{background:var(--ink);color:#fff}
+/* categorías */
+.cg{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.cc{border:1px solid var(--line);border-radius:2px;padding:18px 12px 14px;text-align:center;background:#fff;transition:border-color .15s}
+.cc:hover{border-color:var(--ink)}.cc svg{margin:0 auto 10px;width:84px;height:84px}.cc b{font-size:14px;font-weight:600;display:block}.cc span{font-size:12px;color:var(--muted)}
+/* filtros */
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.chip{border:1px solid var(--ink);background:#fff;border-radius:99px;height:38px;padding:0 18px;font-weight:500;font-size:14px}
+.chip:hover{background:var(--wash)}.chip[aria-pressed=true]{background:var(--ink);color:#fff}
+/* grilla productos */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.card{background:#fff;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:14px 16px 18px;display:flex;flex-direction:column;position:relative}
+.card:hover{background:#FFFCF2}
+.ph{aspect-ratio:1/1;display:grid;place-items:center;background:var(--wash);border-radius:2px;margin-bottom:12px;position:relative}
+.ph svg{width:72%;height:72%}
+.badge{position:absolute;left:8px;top:8px;background:var(--red);color:#fff;font:600 11px "Geist Mono";border-radius:99px;padding:3px 9px;letter-spacing:.02em}
+.badge.n{background:var(--ink);color:var(--y)}
+.brandn{font:500 11px "Geist Mono";letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.card h3{font-size:15px;font-weight:600;line-height:1.25;margin:3px 0 6px;min-height:38px;letter-spacing:-.015em}
+.stars{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--muted);margin-bottom:8px}.stars svg{width:13px;height:13px}
+.pr{display:flex;align-items:baseline;gap:8px;margin-top:auto}.price{font-size:20px;font-weight:700;letter-spacing:-.03em}.old{font-size:13px;color:var(--muted);text-decoration:line-through}
+.add{margin-top:12px;background:var(--y);border:0;border-radius:99px;height:40px;font-weight:600;font-size:14px}.add:hover{background:var(--ink);color:#fff}
+.none{grid-column:1/-1;padding:56px;text-align:center;color:var(--muted);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+/* banner ancho */
+.wide{background:var(--ink);color:#fff;border-radius:2px;display:grid;grid-template-columns:1.2fr 1fr;align-items:center;overflow:hidden;min-height:260px}
+.wide .t{padding:44px}.wide h2{font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-.045em;font-weight:800;margin:14px 0 10px}.wide h2 em{font-style:normal;color:var(--y)}
+.wide p{color:#bdbfc5;max-width:42ch}.wide .btn{background:var(--y);color:var(--ink)}.wide .btn:hover{background:var(--y2)}
+.wide .tag{border-color:#555;color:var(--y)}
+.wide .art{background:var(--y);align-self:stretch;display:grid;place-items:center;padding:20px}.wide .art svg{width:100%;max-width:300px;height:auto}
+/* riel ofertas */
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:2px}
+.rail::-webkit-scrollbar{display:none}
+.rail .card{flex:0 0 min(270px,70vw);scroll-snap-align:start;border:1px solid var(--line)}
+/* marcas */
+.brands{display:grid;grid-template-columns:repeat(6,1fr);border:1px solid var(--line);border-radius:2px}
+.brands div{padding:28px 8px;text-align:center;font-weight:800;font-size:20px;letter-spacing:-.04em;border-right:1px solid var(--line);color:#9a9ca2}
+.brands div:last-child{border:0}.brands div:nth-child(2n){font-weight:600;font-style:italic}
+/* testimonios */
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tt{border:1px solid var(--line);border-radius:2px;padding:26px}.tt p{font-size:17px;line-height:1.4;letter-spacing:-.02em;margin:10px 0 18px}
+.tt .who{display:flex;align-items:center;gap:10px;font-size:14px}.tt .who i{width:36px;height:36px;border-radius:50%;background:var(--y);display:grid;place-items:center;font-style:normal;font-weight:700}
+.tt .who span{display:block;color:var(--muted);font-size:12px}
+/* newsletter */
+.nl{background:var(--y);border-radius:2px;padding:44px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.nl h2{font-size:clamp(26px,3.4vw,38px);line-height:1.05;letter-spacing:-.04em;font-weight:800;max-width:16ch}
+.nl form{display:flex;background:#fff;border-radius:99px;padding:5px;gap:6px;flex:1;max-width:460px;min-width:260px}
+.nl input{flex:1;min-width:0;border:0;outline:0;background:none;padding:0 16px;height:42px}.nl button{background:var(--ink);color:#fff;border:0;border-radius:99px;height:42px;padding:0 22px;font-weight:600}
+.nlok{font-weight:600}
+/* footer */
+footer{margin-top:64px;background:var(--ink);color:#fff;padding-top:56px}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;padding-bottom:40px}
+footer h4{font:500 12px "Geist Mono";letter-spacing:.1em;text-transform:uppercase;color:var(--y);margin:0 0 14px}
+footer a,footer p{color:#c9cbd0;font-size:14px;display:block;margin-bottom:8px}footer a:hover{color:#fff}
+footer .brand{color:#fff;margin-bottom:14px}footer .brand small{color:#9a9ca2}
+.pays{display:flex;gap:8px;flex-wrap:wrap}.pays span{border:1px solid #3b3d42;border-radius:2px;padding:4px 10px;font:500 12px "Geist Mono";color:#c9cbd0}
+.copy{border-top:1px solid #2a2c31;padding:18px 0;font:400 12px "Geist Mono";color:#8a8c92;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* carrito */
+.ov{position:fixed;inset:0;background:rgba(17,18,20,.5);opacity:0;pointer-events:none;transition:.2s;z-index:50}.ov.on{opacity:1;pointer-events:auto}
+aside{position:fixed;right:0;top:0;bottom:0;width:min(430px,100%);background:#fff;z-index:60;transform:translateX(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+aside.on{transform:none}aside header{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+aside h2{font-size:24px;letter-spacing:-.04em}.x{border:1px solid var(--line);background:#fff;border-radius:50%;width:38px;height:38px}.x:hover{border-color:var(--ink)}
+.items{flex:1;overflow:auto;padding:4px 22px}.it{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.it .t{width:56px;height:56px;background:var(--wash);border-radius:2px;display:grid;place-items:center}.it .t svg{width:80%;height:80%}
+.it b{display:block;font-size:14px;font-weight:600;line-height:1.25}.it small{color:var(--muted)}
+.q{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:14px}.q button{width:26px;height:26px;border-radius:50%;border:1px solid var(--ink);background:#fff;line-height:1}.q button:hover{background:var(--ink);color:#fff}
+.free{padding:12px 22px;background:var(--wash);border-top:1px solid var(--line);font-size:13px}.bar2{height:4px;background:var(--line);border-radius:9px;margin-top:8px;overflow:hidden}.bar2 i{display:block;height:100%;background:var(--y);width:0;transition:width .3s}
+.foot{padding:18px 22px;border-top:1px solid var(--line)}.tot{display:flex;justify-content:space-between;font-size:22px;font-weight:700;letter-spacing:-.03em;margin-bottom:12px}
+.pay{width:100%;height:52px;border:0;border-radius:99px;background:var(--ink);color:#fff;font-weight:600}.pay:hover{background:var(--blue)}.pay:disabled{opacity:.35;cursor:default;background:var(--ink)}
+.empty{color:var(--muted);text-align:center;padding:56px 0}
+.ok{text-align:center;padding:48px 8px}.ok h2{font-size:28px;margin:10px 0}.ok p{color:var(--muted)}
+.note{font:400 12px "Geist Mono";color:var(--muted);text-align:center;margin-top:10px}
+@media(max-width:1000px){
+ .hero .wrap{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}
+ .grid{grid-template-columns:repeat(3,1fr)}.cg{grid-template-columns:repeat(3,1fr)}
+ .perks .wrap{grid-template-columns:1fr 1fr}.perk:nth-child(2){border-right:0}.perk:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .brands{grid-template-columns:repeat(3,1fr)}.brands div:nth-child(3){border-right:0}.brands div:nth-child(-n+3){border-bottom:1px solid var(--line)}
+ .tg{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}
+}
+@media(max-width:700px){
+ .bar{grid-template-columns:1fr auto;gap:12px}.search{grid-column:1/-1;order:3;max-width:none}
+ .hb{grid-template-columns:1fr;padding:30px 24px;min-height:0}.hb .art{display:none}
+ .side{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.card{padding:10px 10px 14px}.card h3{font-size:14px}
+ .wide{grid-template-columns:1fr}.wide .art{display:none}.wide .t{padding:30px 24px}
+ .info .wrap>span:last-child{display:none}.nl{padding:30px 24px}.fg{grid-template-columns:1fr}
+ .cartbtn span{display:none}
+}
 </style></head><body>
 <div class="lk"><a href="https://lakessoluciones.cl/#demos">← Demo hecha por lakes_</a><a href="https://lakessoluciones.cl/">Quiero algo así →</a></div>
-<header class="top"><div class="bar"><a class="brand" href="/">Ferretería Don Lucho<small>Tienda online · demo</small></a>
-<button class="cartbtn" id="open" aria-label="Abrir carrito">Carrito <b id="n">0</b></button></div></header>
-<section class="hero"><h1>Todo para tu obra, a un clic.</h1><p>Compra herramientas y materiales y retira hoy en tienda. Esta es una tienda de ejemplo: el carrito funciona, pero no se cobra nada.</p></section>
-<div class="filters" id="filters" role="group" aria-label="Categorías"></div>
-<main class="grid" id="grid"></main>
-<footer>Demo de tienda online · Lakes Soluciones · Los productos y precios son ficticios</footer>
+<div class="info"><div class="wrap"><span>Lun a Sáb <b>9:00 a 19:00</b> · Dom <b>10:00 a 14:00</b></span><span>Llámanos <b>+56 9 1234 5678</b> · Av. Ejemplo 1234, Santiago</span></div></div>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="/"><i>W</i><span>Ferretería Willy<small>Tienda online · demo</small></span></a>
+<form class="search" id="sf" role="search"><input id="q" type="search" placeholder="Busca taladros, pintura, tornillos…" aria-label="Buscar productos"><button>Buscar</button></form>
+<button class="cartbtn" id="open" aria-label="Abrir carrito"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h14l-1.6 9H8z"/><path d="M6 7 5 3H2"/><circle cx="9" cy="20" r="1.2"/><circle cx="17" cy="20" r="1.2"/></svg><span>Carrito</span> <b id="n">0</b></button>
+</div>
+<nav class="cats" id="nav"><div class="wrap" id="navl"></div></nav></header>
+
+<section class="hero"><div class="wrap">
+ <div class="hb"><div><span class="tag">Ofertas de diciembre</span><h1>Todo para tu obra, a un clic.</h1><p>Herramientas, pinturas y materiales con retiro en tienda el mismo día. Hasta 40% en taladros y esmeriles.</p><a class="btn" href="#catalogo">Ver catálogo →</a></div>
+ <div class="art" aria-hidden="true"><div data-ill='drill'></div></div></div>
+ <div class="side">
+  <div class="sb dark"><div><span class="tag" style="border-color:#555;color:var(--y)">Nuevo</span><h3 style="margin-top:12px">Set de herramientas del maestro</h3></div><a class="go" href="#catalogo" data-cat="Herramientas">Comprar</a><div data-ill='toolbox' class='ill'></div></div>
+  <div class="sb blue"><div><span class="tag" style="border-color:#7fa4d8">Pinturas</span><h3 style="margin-top:12px">Renueva tu casa este verano</h3></div><a class="go" href="#catalogo" data-cat="Pinturas">Ver pinturas</a><div data-ill='can' class='ill'></div></div>
+ </div>
+</div></section>
+
+<section class="perks"><div class="wrap">
+ <div class="perk"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg><div><b>Despacho a domicilio</b><span>Gratis sobre $50.000</span></div></div>
+ <div class="perk"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1 11H5zM8 9V6a4 4 0 0 1 8 0v3"/></svg><div><b>Retiro en tienda</b><span>Listo en 2 horas</span></div></div>
+ <div class="perk"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg><div><b>Pago seguro</b><span>Débito, crédito y transferencia</span></div></div>
+ <div class="perk"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.2 7.5 8 9 4.8-1.5 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Garantía de 6 meses</b><span>En herramientas eléctricas</span></div></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="sh"><div><h2>Compra por categoría</h2><p>Encuentra rápido lo que necesitas para tu proyecto.</p></div></div>
+ <div class="cg" id="cg"></div>
+</div></section>
+
+<section class="sec" id="catalogo"><div class="wrap">
+ <div class="sh"><div><h2>Catálogo</h2><p id="count"></p></div></div>
+ <div class="chips" id="filters" role="group" aria-label="Categorías"></div>
+ <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="wide"><div class="t"><span class="tag">Solo esta semana</span><h2>Taladros y esmeriles hasta <em>40% off</em></h2><p>Marcas de confianza, garantía y repuestos en tienda. Hasta agotar stock.</p><a class="btn" href="#ofertas">Ver ofertas →</a></div><div class="art" aria-hidden="true"><div data-ill='grinder'></div></div></div>
+</div></section>
+
+<section class="sec" id="ofertas"><div class="wrap">
+ <div class="sh"><div><h2>Ofertas de la semana</h2><p>Desliza para ver más.</p></div><div class="arrows"><button id="pv" aria-label="Anterior">←</button><button id="nx" aria-label="Siguiente">→</button></div></div>
+ <div class="rail" id="rail"></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="sh"><div><h2>Marcas que trabajamos</h2></div></div>
+ <div class="brands"><div>MAXFORT</div><div>Torkel</div><div>PINTEX</div><div>Ferrum</div><div>VOLTIX</div><div>Hidrofix</div></div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="sh"><div><h2>Lo que dicen los maestros</h2></div></div>
+ <div class="tg">
+  <div class="tt"><div class="stars" aria-label="5 de 5"></div><p>“Pedí el taladro en la mañana y lo retiré en la tarde. Cero filas, cero vueltas.”</p><div class="who"><i>C</i><div>Cristian M.<span>Maestro gasfíter · Maipú</span></div></div></div>
+  <div class="tt"><div class="stars" aria-label="5 de 5"></div><p>“Buenos precios y siempre tienen stock de lo que uno necesita para la obra.”</p><div class="who"><i>P</i><div>Patricia R.<span>Constructora · Ñuñoa</span></div></div></div>
+  <div class="tt"><div class="stars" aria-label="4 de 5"></div><p>“Me asesoraron por WhatsApp para elegir la pintura. Llegó al otro día.”</p><div class="who"><i>J</i><div>Jorge A.<span>Cliente · La Florida</span></div></div></div>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap"><div class="nl"><h2>Ofertas directo a tu correo</h2>
+ <form id="nlf"><input type="email" required placeholder="tu@correo.cl" aria-label="Correo"><button>Suscribirme</button></form></div></div></section>
+
+<footer><div class="wrap">
+ <div class="fg">
+  <div><a class="brand" href="/"><i>W</i><span>Ferretería Willy<small>Desde 1998</small></span></a><p>Tu ferretería de confianza: herramientas, materiales y buen consejo para cada proyecto.</p><div class="pays"><span>Webpay</span><span>Visa</span><span>Mastercard</span><span>Transferencia</span></div></div>
+  <div><h4>Tienda</h4><a href="#catalogo">Catálogo</a><a href="#ofertas">Ofertas</a><a href="#catalogo">Más vendidos</a><a href="#catalogo">Marcas</a></div>
+  <div><h4>Ayuda</h4><a href="#">Despachos y retiros</a><a href="#">Cambios y devoluciones</a><a href="#">Preguntas frecuentes</a><a href="#">Términos y condiciones</a></div>
+  <div><h4>Contacto</h4><p>Av. Ejemplo 1234, Santiago</p><p>+56 9 1234 5678</p><p>ventas@ferreteriawilly.cl</p><p>Lun a Sáb 9:00 a 19:00</p></div>
+ </div>
+ <div class="copy"><span>© 2026 Ferretería Willy · Datos de ejemplo</span><span>Demo de tienda online · Lakes Soluciones · Productos y precios ficticios</span></div>
+</div></footer>
+
 <div class="ov" id="ov"></div>
 <aside id="cart" aria-label="Carrito" aria-hidden="true"><header><h2>Tu carrito</h2><button class="x" id="close" aria-label="Cerrar">✕</button></header>
-<div class="items" id="items"></div><div class="foot"><div class="tot"><span>Total</span><span id="tot">$0</span></div><button class="pay" id="pay">Pagar (simulado)</button><p class="note">Aquí iría Webpay o MercadoPago.</p></div></aside>
+<div class="items" id="items"></div>
+<div class="free" id="free"></div>
+<div class="foot"><div class="tot"><span>Total</span><span id="tot">$0</span></div><button class="pay" id="pay">Pagar (simulado)</button><p class="note">Aquí iría Webpay o MercadoPago.</p></div></aside>
+
 <script>
+const star=c=>`<svg viewBox="0 0 24 24" fill="${c}"><path d="M12 2l3 6.9 7.500.7-5.700 4.900 1.700 7.300L12 17.800 5.500 21.800l1.700-7.300L1.500 9.600 9 8.900z"/></svg>`;
+const stars=n=>[1,2,3,4,5].map(i=>star(i<=n?"#FFC21A":"#DCDCDC")).join("");
+document.querySelectorAll(".stars").forEach(e=>{});
+/* ilustraciones planas (SVG) */
+const Y="#FFC21A",K="#1b1c1f",G="#9aa0a8",L="#d7dade",B="#0B4FA8",R="#D93B1E",W="#fff";
+const S=(b)=>`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">${b}</svg>`;
+const I={
+drill:S(`<rect x="14" y="40" width="30" height="16" rx="2" fill="${G}"/><rect x="6" y="45" width="10" height="6" fill="${L}"/><rect x="42" y="30" width="56" height="34" rx="8" fill="${Y}"/><rect x="50" y="36" width="30" height="8" rx="2" fill="${K}"/><path d="M62 64h24l-6 38a5 5 0 0 1-5 4h-9a5 5 0 0 1-4-6z" fill="${K}"/><rect x="82" y="34" width="20" height="26" rx="4" fill="${K}"/>`),
+hammer:S(`<rect x="52" y="30" width="14" height="82" rx="4" fill="${Y}"/><rect x="52" y="78" width="14" height="34" rx="4" fill="${K}"/><path d="M22 22h58a8 8 0 0 1 8 8v8H22a8 8 0 0 1-8-8 8 8 0 0 1 8-8z" fill="${G}"/><rect x="74" y="20" width="18" height="20" rx="3" fill="${K}"/>`),
+screws:S(`<g transform="rotate(-30 60 60)"><rect x="52" y="8" width="16" height="34" rx="6" fill="${Y}"/><rect x="56" y="42" width="8" height="46" fill="${G}"/><path d="M56 88h8l-4 12z" fill="${G}"/></g><g transform="rotate(20 60 60)"><rect x="78" y="14" width="14" height="30" rx="5" fill="${K}"/><rect x="82" y="44" width="6" height="40" fill="${L}"/><path d="M82 84h6l-3 10z" fill="${L}"/></g><g transform="rotate(-8 60 60)"><rect x="24" y="22" width="12" height="28" rx="5" fill="${B}"/><rect x="28" y="50" width="4" height="40" fill="${G}"/></g>`),
+tape:S(`<rect x="18" y="30" width="84" height="62" rx="16" fill="${Y}"/><circle cx="52" cy="61" r="20" fill="${K}"/><circle cx="52" cy="61" r="8" fill="${Y}"/><rect x="74" y="78" width="40" height="10" fill="${L}"/><path d="M74 78v10M82 78v6M90 78v6M98 78v6" stroke="${K}" stroke-width="1.5"/>`),
+can:S(`<ellipse cx="60" cy="34" rx="34" ry="9" fill="${L}"/><path d="M26 34v58c0 6 15 11 34 11s34-5 34-11V34c0 6-15 11-34 11S26 40 26 34z" fill="${W}" stroke="${K}" stroke-width="3"/><rect x="26" y="58" width="68" height="28" fill="${Y}"/><rect x="40" y="64" width="40" height="5" rx="2" fill="${K}"/><rect x="46" y="74" width="28" height="4" rx="2" fill="${K}"/><path d="M26 34c0 6 15 11 34 11s34-5 34-11" fill="none" stroke="${K}" stroke-width="3"/>`),
+roller:S(`<rect x="14" y="20" width="78" height="26" rx="8" fill="${Y}"/><rect x="18" y="20" width="10" height="26" fill="${K}" opacity=".12"/><path d="M92 33h10v26H60v16" fill="none" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><rect x="52" y="75" width="16" height="34" rx="5" fill="${K}"/>`),
+brush:S(`<path d="M44 12h32v14H44z" fill="${K}"/><path d="M42 26h36l4 34H38z" fill="${G}"/><path d="M38 60h44l-4 22H42z" fill="${Y}"/><path d="M46 82h28l-5 30H51z" fill="${B}"/>`),
+masking:S(`<circle cx="60" cy="60" r="42" fill="${Y}"/><circle cx="60" cy="60" r="22" fill="${W}"/><circle cx="60" cy="60" r="22" fill="none" stroke="${K}" stroke-width="3"/><path d="M92 90l18 10-4 8-24-8z" fill="${Y}"/>`),
+anchors:S(`<g fill="${G}"><rect x="18" y="26" width="20" height="46" rx="6"/><rect x="50" y="20" width="20" height="46" rx="6"/><rect x="82" y="30" width="20" height="46" rx="6"/></g><g fill="${K}"><rect x="23" y="26" width="10" height="46" rx="3" opacity=".25"/><rect x="55" y="20" width="10" height="46" rx="3" opacity=".25"/><rect x="87" y="30" width="10" height="46" rx="3" opacity=".25"/></g><rect x="20" y="86" width="80" height="6" rx="3" fill="${Y}"/>`),
+lock:S(`<path d="M38 56V40a22 22 0 0 1 44 0v16" fill="none" stroke="${G}" stroke-width="10" stroke-linecap="round"/><rect x="24" y="52" width="72" height="52" rx="8" fill="${Y}"/><circle cx="60" cy="74" r="7" fill="${K}"/><rect x="57" y="76" width="6" height="16" rx="2" fill="${K}"/>`),
+teflon:S(`<ellipse cx="60" cy="38" rx="38" ry="12" fill="${W}" stroke="${K}" stroke-width="3"/><path d="M22 38v38c0 7 17 14 38 14s38-7 38-14V38" fill="${W}" stroke="${K}" stroke-width="3"/><ellipse cx="60" cy="38" rx="14" ry="4.500" fill="${K}"/><rect x="40" y="60" width="40" height="14" rx="2" fill="${B}"/>`),
+valve:S(`<rect x="8" y="64" width="26" height="22" rx="3" fill="${G}"/><rect x="86" y="64" width="26" height="22" rx="3" fill="${G}"/><rect x="30" y="56" width="60" height="38" rx="10" fill="${Y}"/><rect x="54" y="30" width="12" height="28" fill="${K}"/><rect x="36" y="22" width="48" height="12" rx="6" fill="${R}"/>`),
+cord:S(`<path d="M28 40c0-18 64-18 64 0s-64 18-64 40 64 22 64 0" fill="none" stroke="${K}" stroke-width="7" stroke-linecap="round" opacity=".85"/><rect x="14" y="86" width="40" height="20" rx="5" fill="${Y}"/><rect x="22" y="92" width="5" height="8" fill="${K}"/><rect x="32" y="92" width="5" height="8" fill="${K}"/><rect x="42" y="92" width="5" height="8" fill="${K}"/>`),
+grinder:S(`<rect x="10" y="50" width="62" height="26" rx="10" fill="${Y}"/><rect x="62" y="44" width="22" height="38" rx="4" fill="${K}"/><circle cx="96" cy="63" r="20" fill="${L}" stroke="${G}" stroke-width="3"/><circle cx="96" cy="63" r="5" fill="${K}"/><path d="M30 76v22" stroke="${K}" stroke-width="10" stroke-linecap="round"/>`),
+saw:S(`<path d="M14 84 70 24l22 18-56 60z" fill="${L}" stroke="${G}" stroke-width="3"/><g fill="${G}"><path d="M20 90l6 6 4-8zM34 76l6 6 4-8zM48 62l6 6 4-8z"/></g><rect x="70" y="24" width="32" height="40" rx="8" fill="${Y}" transform="rotate(8 86 44)"/><rect x="80" y="32" width="12" height="22" rx="4" fill="${K}" transform="rotate(8 86 44)"/>`),
+level:S(`<rect x="8" y="44" width="104" height="32" rx="4" fill="${Y}"/><rect x="48" y="52" width="24" height="16" rx="8" fill="${W}" stroke="${K}" stroke-width="2.500"/><circle cx="60" cy="60" r="4" fill="#7ed957"/><circle cx="24" cy="60" r="5" fill="${K}"/><circle cx="96" cy="60" r="5" fill="${K}"/>`),
+gloves:S(`<path d="M30 108V60l-8-18c-2-5 6-8 9-3l8 14V24c0-5 8-5 8 0v30l4-34c1-5 9-4 8 1l-1 34 7-28c1-5 9-3 8 2l-6 32 10-14c3-4 9 0 7 4l-14 30v26z" fill="${Y}"/><rect x="30" y="92" width="52" height="16" fill="${K}"/>`),
+helmet:S(`<path d="M16 82c0-30 18-52 44-52s44 22 44 52z" fill="${Y}"/><rect x="52" y="22" width="16" height="32" rx="6" fill="${K}" opacity=".2"/><rect x="8" y="82" width="104" height="12" rx="6" fill="${K}"/><path d="M60 30v24" stroke="${K}" stroke-width="3" opacity=".4"/>`),
+bulb:S(`<path d="M60 14a32 32 0 0 0-14 60v10h28V74a32 32 0 0 0-14-60z" fill="${Y}"/><rect x="46" y="84" width="28" height="8" rx="2" fill="${G}"/><rect x="48" y="94" width="24" height="8" rx="2" fill="${K}"/><path d="M52 52l8 12 8-12" stroke="${K}" stroke-width="3" fill="none"/>`),
+toolbox:S(`<rect x="12" y="44" width="96" height="58" rx="6" fill="${Y}"/><path d="M42 44v-8a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v8" fill="none" stroke="${K}" stroke-width="6"/><rect x="12" y="66" width="96" height="6" fill="${K}"/><rect x="50" y="62" width="20" height="14" rx="3" fill="${K}"/>`),
+pliers:S(`<path d="M44 12c8 6 10 20 8 34l-14 6c-6-12-6-30 6-40zM76 12c-8 6-10 20-8 34l14 6c6-12 6-30-6-40z" fill="${G}"/><path d="M36 54l24 14 24-14 8 10-28 18L28 64z" fill="${K}" opacity=".8"/><path d="M30 64 60 82 90 64l8 40c0 4-6 6-10 3L60 92l-28 15c-4 3-10 1-10-3z" fill="${R}"/>`)
+};
+/* productos: nombre, categoría, precio, precio anterior (0 = sin oferta), ícono, marca, estrellas, reseñas, nuevo */
 const P=[
-["Taladro percutor 650 W","Herramientas",39990,"#FFC83D","TP"],["Martillo carpintero 16 oz","Herramientas",8990,"#67BAF4","MC"],
-["Set destornilladores 12 pzs","Herramientas",12990,"#FF4D1F","SD"],["Huincha de medir 8 m","Herramientas",4990,"#2E5FFF","HM"],
-["Pintura látex blanco 1 gl","Pinturas",15990,"#E2E4EA","PL"],["Rodillo profesional 23 cm","Pinturas",5490,"#FFC83D","RP"],
-["Brocha 3 pulgadas","Pinturas",2990,"#67BAF4","BR"],["Cinta de enmascarar 48 mm","Pinturas",1990,"#FF4D1F","CE"],
-["Caja tornillos 200 u.","Fijaciones",3990,"#2E5FFF","TO"],["Tarugos plásticos 100 u.","Fijaciones",2490,"#E2E4EA","TA"],
-["Candado 40 mm","Fijaciones",6990,"#FFC83D","CA"],["Cinta teflón x 3","Gasfitería",990,"#67BAF4","TF"],
-["Llave de paso 1/2\"","Gasfitería",5990,"#FF4D1F","LL"],["Alargador 5 m","Electricidad",7990,"#2E5FFF","AL"]];
-const $=s=>document.querySelector(s),clp=n=>"$"+n.toLocaleString("es-CL");let cat="Todos",cart=JSON.parse(localStorage.getItem("dl-cart")||"{}");
-const cats=["Todos",...new Set(P.map(p=>p[1]))];
-$("#filters").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c==cat}" data-c="${c}">${c}</button>`).join("");
-$("#filters").onclick=e=>{const c=e.target.dataset.c;if(!c)return;cat=c;[...$("#filters").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.c==c));draw()};
-function draw(){$("#grid").innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>cat=="Todos"||p[1]==cat).map(([p,i])=>`<article class="card"><div class="img" style="background:${p[3]}"><span>${p[1]}</span>${p[4]}</div><h3>${p[0]}</h3><p class="d">Retiro hoy en tienda</p><div class="row"><span class="price">${clp(p[2])}</span><button class="add" data-i="${i}">Agregar</button></div></article>`).join("")}
-$("#grid").onclick=e=>{const i=e.target.dataset.i;if(i==null)return;cart[i]=(cart[i]||0)+1;save();open(true)};
-function save(){localStorage.setItem("dl-cart",JSON.stringify(cart));render()}
-function render(){const ks=Object.keys(cart),n=ks.reduce((a,k)=>a+cart[k],0),t=ks.reduce((a,k)=>a+cart[k]*P[k][2],0);$("#n").textContent=n;$("#tot").textContent=clp(t);$("#pay").disabled=!n;
-$("#items").innerHTML=ks.length?ks.map(k=>`<div class="it"><div class="t" style="background:${P[k][3]}"></div><div><b>${P[k][0]}</b><small>${clp(P[k][2])}</small><div class="q"><button data-m="${k}">−</button>${cart[k]}<button data-p="${k}">+</button></div></div><b>${clp(P[k][2]*cart[k])}</b></div>`).join(""):'<p class="empty">Tu carrito está vacío.</p>'}
+["Taladro percutor 650 W","Herramientas",39990,54990,"drill","Maxfort",5,128],
+["Martillo carpintero 16 oz","Herramientas",8990,0,"hammer","Ferrum",4,64],
+["Set destornilladores 12 pzs","Herramientas",12990,16990,"screws","Torkel",5,91],
+["Huincha de medir 8 m","Herramientas",4990,0,"tape","Ferrum",4,210],
+["Esmeril angular 4 1/2\" 850 W","Herramientas",34990,49990,"grinder","Maxfort",5,77],
+["Sierra circular 1200 W","Herramientas",69990,89990,"saw","Voltix",4,43],
+["Nivel de burbuja 60 cm","Herramientas",6990,0,"level","Torkel",4,38],
+["Alicate universal 8\"","Herramientas",5990,0,"pliers","Torkel",5,102,1],
+["Pintura látex blanco 1 gl","Pinturas",15990,0,"can","Pintex",5,156],
+["Rodillo profesional 23 cm","Pinturas",5490,6990,"roller","Pintex",4,59],
+["Brocha 3 pulgadas","Pinturas",2990,0,"brush","Pintex",4,88],
+["Cinta de enmascarar 48 mm","Pinturas",1990,0,"masking","Pintex",5,134],
+["Caja tornillos 200 u.","Fijaciones",3990,0,"screws","Ferrum",4,175],
+["Tarugos plásticos 100 u.","Fijaciones",2490,0,"anchors","Ferrum",5,96],
+["Candado 40 mm","Fijaciones",6990,8990,"lock","Torkel",4,52],
+["Cinta teflón pack x3","Gasfitería",990,0,"teflon","Hidrofix",5,240],
+["Llave de paso 1/2\"","Gasfitería",5990,0,"valve","Hidrofix",4,71],
+["Alargador 5 m 3 salidas","Electricidad",7990,10990,"cord","Voltix",4,83],
+["Ampolleta LED 12 W pack x4","Electricidad",6490,0,"bulb","Voltix",5,67,1],
+["Guantes de trabajo reforzados","Seguridad",3490,0,"gloves","Maxfort",4,45],
+["Casco de seguridad","Seguridad",4990,0,"helmet","Maxfort",5,33],
+["Caja de herramientas 19\"","Herramientas",14990,19990,"toolbox","Torkel",5,119]
+];
+const CATS=[["Herramientas","toolbox"],["Pinturas","can"],["Fijaciones","anchors"],["Gasfitería","valve"],["Electricidad","bulb"],["Seguridad","helmet"]];
+const $=s=>document.querySelector(s),clp=n=>"$"+n.toLocaleString("es-CL");
+let cat="Todos",term="",cart={};try{cart=JSON.parse(localStorage.getItem("fw-cart")||"{}")}catch(e){}
+document.querySelectorAll(".stars").forEach(e=>{const n=+(e.getAttribute("aria-label")||"5")[0];e.innerHTML=stars(n)});
+$("#navl").innerHTML=`<a href="#catalogo" data-cat="Todos">Todo</a>`+CATS.map(c=>`<a href="#catalogo" data-cat="${c[0]}">${c[0]}</a>`).join("")+`<a href="#ofertas" class="hot">Ofertas</a>`;
+$("#cg").innerHTML=CATS.map(c=>`<a class="cc" href="#catalogo" data-cat="${c[0]}">${I[c[1]]}<b>${c[0]}</b><span>${P.filter(p=>p[1]==c[0]).length} productos</span></a>`).join("");
+const cats=["Todos",...CATS.map(c=>c[0])];
+function chips(){$("#filters").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c==cat}" data-c="${c}">${c}</button>`).join("")}
+function cardH(p,i){const off=p[3]?Math.round((1-p[2]/p[3])*100):0;
+ return `<article class="card"><div class="ph">${p[8]?'<span class="badge n">NUEVO</span>':off?`<span class="badge">-${off}%</span>`:""}${I[p[4]]}</div><span class="brandn">${p[5]}</span><h3>${p[0]}</h3><div class="stars">${stars(p[6])}<span>(${p[7]})</span></div><div class="pr"><span class="price">${clp(p[2])}</span>${p[3]?`<span class="old">${clp(p[3])}</span>`:""}</div><button class="add" data-i="${i}">Agregar al carrito</button></article>`}
+function draw(){const t=term.toLowerCase();
+ const l=P.map((p,i)=>[p,i]).filter(([p])=>(cat=="Todos"||p[1]==cat)&&(!t||(p[0]+p[1]+p[5]).toLowerCase().includes(t)));
+ $("#grid").innerHTML=l.length?l.map(([p,i])=>cardH(p,i)).join(""):'<p class="none">No encontramos productos con esa búsqueda.</p>';
+ $("#count").textContent=l.length+" productos"+(cat!="Todos"?" en "+cat:"")+(term?` para “${term}”`:"");chips()}
+$("#rail").innerHTML=P.map((p,i)=>[p,i]).filter(([p])=>p[3]).map(([p,i])=>cardH(p,i)).join("");
+function pick(c){cat=c;term="";$("#q").value="";draw()}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-cat]");if(a)pick(a.dataset.cat);const c=e.target.closest("#filters .chip");if(c)pick(c.dataset.c)});
+$("#sf").onsubmit=e=>{e.preventDefault();term=$("#q").value.trim();cat="Todos";draw();$("#catalogo").scrollIntoView()};
+$("#pv").onclick=()=>$("#rail").scrollBy({left:-290,behavior:"smooth"});$("#nx").onclick=()=>$("#rail").scrollBy({left:290,behavior:"smooth"});
+document.addEventListener("click",e=>{const b=e.target.closest(".add");if(!b)return;const i=b.dataset.i;cart[i]=(cart[i]||0)+1;save();open(true)});
+function save(){localStorage.setItem("fw-cart",JSON.stringify(cart));render()}
+function render(){const ks=Object.keys(cart).filter(k=>P[k]);const n=ks.reduce((a,k)=>a+cart[k],0),t=ks.reduce((a,k)=>a+cart[k]*P[k][2],0);
+ $("#n").textContent=n;$("#tot").textContent=clp(t);$("#pay").disabled=!n;
+ const m=50000,f=t>=m;$("#free").innerHTML=n?(f?"<b>¡Tienes despacho gratis!</b>":`Te faltan <b>${clp(m-t)}</b> para despacho gratis`)+`<div class="bar2"><i style="width:${Math.min(100,t/m*100)}%"></i></div>`:"";$("#free").style.display=n?"":"none";
+ $("#items").innerHTML=ks.length?ks.map(k=>`<div class="it"><div class="t">${I[P[k][4]]}</div><div><b>${P[k][0]}</b><small>${clp(P[k][2])}</small><div class="q"><button data-m="${k}" aria-label="Quitar uno">−</button>${cart[k]}<button data-p="${k}" aria-label="Agregar uno">+</button></div></div><b>${clp(P[k][2]*cart[k])}</b></div>`).join(""):'<p class="empty">Tu carrito está vacío.</p>'}
 $("#items").onclick=e=>{const d=e.target.dataset;if(d.p){cart[d.p]++}else if(d.m){if(--cart[d.m]<=0)delete cart[d.m]}else return;save()};
 function open(v){$("#cart").classList.toggle("on",v);$("#ov").classList.toggle("on",v);$("#cart").setAttribute("aria-hidden",!v)}
-$("#open").onclick=()=>open(true);$("#close").onclick=$("#ov").onclick=()=>open(false);document.onkeydown=e=>e.key=="Escape"&&open(false);
-$("#pay").onclick=()=>{cart={};save();$("#items").innerHTML='<div class="ok"><h2>¡Pedido recibido!</h2><p>Es una simulación: no se cobró nada. En una tienda real, aquí llegaría el correo de confirmación y el pedido a tu panel.</p></div>'};
+$("#open").onclick=()=>open(true);$("#close").onclick=$("#ov").onclick=()=>open(false);document.addEventListener("keydown",e=>e.key=="Escape"&&open(false));
+$("#pay").onclick=()=>{cart={};save();$("#free").style.display="none";$("#items").innerHTML='<div class="ok"><h2>¡Pedido recibido!</h2><p>Es una simulación: no se cobró nada. En una tienda real, aquí llegaría el correo de confirmación y el pedido a tu panel.</p></div>'};
+$("#nlf").onsubmit=e=>{e.preventDefault();e.target.outerHTML='<p class="nlok">¡Listo! (simulado) Ya estás suscrito.</p>'};
+document.querySelectorAll('[data-ill]').forEach(e=>{e.outerHTML=I[e.dataset.ill].replace('<svg','<svg'+(e.classList.contains('ill')?'':' style="width:100%;height:auto"'))});
 draw();render();
 </script></body></html>
