@@ -1,38 +1,86 @@
 <!doctype html><html lang="es-CL"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Contapyme · Landing de captación (demo)</title><meta name="description" content="Demo de landing para captar contactos, hecha por Lakes Soluciones.">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="robots" content="noindex"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<title>Fierro Club · Gimnasio (demo de landing)</title><meta name="description" content="Demo de landing de captación para un gimnasio, hecha por Lakes Soluciones.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="robots" content="noindex"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap">
 <style>
-:root{--ink:#10131C;--g:#0F9D6B;--gd:#0A6F4C;--bg:#fff;--soft:#F1F7F4;--muted:#5A6570;--or:#FF8A1F}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--bg);font:500 17px/1.55 Inter,system-ui,sans-serif}
-h1,h2,h3{font-family:"Space Grotesk",sans-serif;margin:0;letter-spacing:-.02em}.lk{background:#07080D;color:#fff;font:500 13px "Geist Mono",monospace;display:flex;justify-content:space-between;gap:12px;padding:10px max(16px,4vw)}.lk a:last-child{color:#FF4D1F}.lk a:hover{text-decoration:underline}
-.w{max-width:1100px;margin:0 auto;padding:0 20px}
-.top{display:flex;justify-content:space-between;align-items:center;height:64px}.logo{font:600 22px "Space Grotesk";color:var(--gd)}
-.hero{background:var(--soft);padding:56px 0 64px}.hg{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
-.tag{display:inline-block;background:#fff;border:1px solid #CFE5DB;border-radius:99px;padding:4px 14px;font:500 12px "Geist Mono";letter-spacing:.06em;text-transform:uppercase;color:var(--gd)}
-h1{font-size:clamp(34px,5vw,56px);line-height:1.05;margin:16px 0}.lead{color:var(--muted);max-width:46ch}
-ul.ck{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}ul.ck li::before{content:"✓";color:var(--g);font-weight:700;margin-right:10px}
-.form{background:#fff;border-radius:22px;padding:28px;box-shadow:0 24px 60px -30px rgba(15,157,107,.5);border:1px solid #CFE5DB}
-.form h2{font-size:24px}.form p{color:var(--muted);font-size:14px;margin:4px 0 16px}
-label{display:block;font-size:14px;margin-bottom:12px}input,select{display:block;width:100%;height:48px;margin-top:4px;border:1px solid #C9D6CF;border-radius:12px;padding:0 14px;font:inherit;background:#fff}
-input:focus,select:focus{outline:2px solid var(--g);border-color:transparent}
-button.go{width:100%;height:54px;border:0;border-radius:99px;background:var(--or);font:600 17px Inter;cursor:pointer;color:#10131C;transition:.2s}button.go:hover{background:#F27A0A;transform:translateY(-1px)}
-.err{color:#C0341A;font-size:13px;min-height:18px;margin:-6px 0 6px}.ok{display:none;text-align:center;padding:24px 0}.ok h2{margin-bottom:8px}
-.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:48px 0;text-align:center}.nums b{display:block;font:600 40px "Space Grotesk";color:var(--g)}.nums span{color:var(--muted);font-size:15px}
-.tes{background:var(--ink);color:#fff;padding:56px 0}.tes blockquote{margin:0;font:500 clamp(20px,3vw,30px)/1.3 "Space Grotesk";max-width:30ch}.tes cite{display:block;margin-top:16px;color:#9FB0BA;font-style:normal;font-size:15px}
-footer{padding:28px 20px;text-align:center;color:var(--muted);font-size:14px}
-@media(max-width:820px){.hg{grid-template-columns:1fr}}
+:root{--bg:#0B0C0F;--card:#15171C;--line:#262932;--lime:#C6F432;--or:#FF6A2B;--mut:#9AA0AC;--tx:#fff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--tx);font:400 16px/1.55 Inter,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}.w{max-width:1180px;margin:0 auto;padding:0 24px}
+.lk{background:#000;color:#fff;font:500 13px ui-monospace,Menlo,monospace;display:flex;justify-content:space-between;gap:12px;padding:10px max(16px,4vw);border-bottom:1px solid var(--line)}.lk a:last-child{color:#FF4D1F}.lk a:hover{text-decoration:underline}
+nav{position:absolute;left:0;right:0;z-index:5}nav .w{display:flex;align-items:center;justify-content:space-between;height:84px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.02em}.bi{width:34px;height:34px;border-radius:9px;background:var(--lime);display:grid;place-items:center}
+.menu{display:flex;gap:34px;font-size:14px;font-weight:500;color:var(--mut)}.menu a:hover,.menu a:first-child{color:#fff}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:#0B0C0F;font-weight:700;border-radius:99px;padding:11px 22px;font-size:14px;border:0;cursor:pointer;transition:.2s}.pill:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.ghost{background:#1B1D23;color:#fff;border:1px solid var(--line)}
+.hero{position:relative;min-height:720px;overflow:hidden;background:radial-gradient(60% 70% at 78% 30%,#B85A1C 0,#5A2A12 38%,transparent 70%),linear-gradient(180deg,#14100D,#0B0C0F)}
+.hero svg.art{position:absolute;right:0;bottom:0;height:100%;width:62%;opacity:.95}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0B0C0F 8%,rgba(11,12,15,.55) 50%,transparent 80%),linear-gradient(0deg,#0B0C0F 0,transparent 25%)}
+.hc{position:relative;z-index:2;padding:190px 0 70px}
+.badge{display:inline-flex;gap:8px;align-items:center;background:#1B1D23cc;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font:700 11px Inter;letter-spacing:.08em;text-transform:uppercase}.badge i{color:var(--or);font-style:normal}
+h1{font-size:clamp(42px,7.4vw,86px);line-height:.98;font-weight:900;letter-spacing:-.03em;text-transform:uppercase;margin:22px 0 22px;max-width:9.5em}
+.lead{color:#C8CCD4;max-width:44ch;font-size:17px}.cta{display:flex;gap:12px;margin:30px 0 56px;flex-wrap:wrap}.cta .pill{padding:15px 28px;font-size:15px}
+.stats{display:flex;gap:44px}.stats b{display:block;font-size:32px;font-weight:800;color:var(--lime);letter-spacing:-.02em}.stats span{font-size:12px;color:var(--mut)}
+section.sv{padding:96px 0}.eb{color:var(--lime);font:700 12px Inter;letter-spacing:.16em;text-transform:uppercase}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin:12px 0 44px;flex-wrap:wrap}.sh h2{font-size:clamp(30px,4.4vw,50px);font-weight:800;letter-spacing:-.03em;margin:0}.sh p{color:var(--mut);max-width:30ch;margin:0;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;transition:.25s}.c:hover{border-color:#3a3f4b;transform:translateY(-3px)}
+.ic{width:48px;height:48px;border-radius:13px;background:#22252C;display:grid;place-items:center;margin-bottom:34px}.ic svg{width:24px;height:24px;stroke:var(--lime);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.c.o .ic svg{stroke:var(--or)}
+.c h3{font-size:20px;margin:0 0 8px;font-weight:700}.c p{color:var(--mut);font-size:14.5px;margin:0 0 18px}.c a{color:var(--lime);font-weight:600;font-size:14px}.c.o a{color:var(--or)}
+.free{background:var(--lime);color:#0B0C0F;padding:96px 0}.fg{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.free .eb{color:#0B0C0F;opacity:.8}.free h2{font-size:clamp(34px,5vw,56px);font-weight:900;letter-spacing:-.035em;line-height:1.02;margin:14px 0 18px}.free p{max-width:38ch;opacity:.8}
+.free ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px;font-weight:600;font-size:15px}.free li:before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;border:1.8px solid #0B0C0F;border-radius:50%;font-size:11px;margin-right:10px}
+.fm{background:#14161B;color:#fff;border-radius:26px;padding:34px;box-shadow:0 30px 70px -24px rgba(0,0,0,.55)}
+.fm label{display:block;font-size:12px;font-weight:600;color:#C8CCD4;margin-bottom:16px}.fm .r{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fm input,.fm select{display:block;width:100%;height:50px;margin-top:7px;background:#1D2027;border:1px solid var(--line);border-radius:12px;color:#fff;padding:0 14px;font:inherit;font-size:14.5px}
+.fm input:focus,.fm select:focus{outline:2px solid var(--lime);border-color:transparent}
+.fm button{width:100%;height:56px;font-size:16px;justify-content:center}.err{color:#FF8A66;font-size:13px;min-height:18px;margin:0 0 8px}.nt{text-align:center;font-size:12px;color:var(--mut);margin:14px 0 0}
+.ok{display:none;text-align:center;padding:30px 0}.ok h3{font-size:26px;margin:0 0 8px;color:var(--lime)}.ok p{color:#C8CCD4;margin:0;font-size:15px}
+footer{padding:72px 0 28px;background:#0F1014}.fg4{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.3fr;gap:36px}
+footer h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 16px;font-weight:700}footer li{list-style:none;color:var(--mut);font-size:14px;margin-bottom:9px}footer ul{padding:0;margin:0}footer p{color:var(--mut);font-size:14px;max-width:30ch}
+.soc{display:flex;gap:10px;margin-top:20px}.soc span{width:38px;height:38px;border-radius:10px;background:#1B1D23;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--mut)}
+.fb{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:48px;padding-top:24px;font-size:13px;color:#6C7280;flex-wrap:wrap}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.fg{grid-template-columns:1fr;gap:36px}.fg4{grid-template-columns:1fr 1fr}.menu{display:none}.hero svg.art{width:100%;opacity:.45}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.stats{gap:26px}.fm .r{grid-template-columns:1fr}.hc{padding-top:150px}.free,section.sv{padding:64px 0}nav .pill{padding:9px 16px}}
 </style></head><body>
 <div class="lk"><a href="https://lakessoluciones.cl/#demos">← Demo hecha por lakes_</a><a href="https://lakessoluciones.cl/">Quiero algo así →</a></div>
-<div class="w top"><span class="logo">Contapyme</span><span style="font-size:14px;color:var(--muted)">Contabilidad para pymes</span></div>
-<header class="hero"><div class="w hg"><div><span class="tag">Primera asesoría gratis</span><h1>Deja de pelear con el SII. Nosotros llevamos tu contabilidad.</h1><p class="lead">Landing de captación: un mensaje, una acción. Esta es una demo con datos ficticios.</p>
-<ul class="ck"><li>Declaraciones de IVA y renta al día</li><li>Un contador asignado, no un call center</li><li>Desde $39.990 al mes, sin permanencia</li></ul></div>
-<div class="form" id="box"><form id="f" novalidate><h2>Agenda tu asesoría gratis</h2><p>Te respondemos en menos de 24 horas.</p>
-<label>Nombre<input name="n" autocomplete="name" required></label><label>Correo<input name="e" type="email" autocomplete="email" required></label>
-<label>¿Qué necesitas?<select name="s"><option>Llevar mi contabilidad</option><option>Iniciar actividades</option><option>Ordenar mis impuestos</option></select></label>
-<p class="err" id="er" role="alert"></p><button class="go">Quiero mi asesoría gratis</button></form>
-<div class="ok" id="ok"><h2>¡Gracias, listo!</h2><p style="color:var(--muted)">Simulado: nada se envió. En una landing real, este contacto llegaría a tu correo, planilla o CRM, y se mediría con analítica.</p></div></div></div></header>
-<div class="w nums"><div><b>+320</b><span>pymes atendidas</span></div><div><b>24 h</b><span>respuesta máxima</span></div><div><b>98%</b><span>declaraciones a tiempo</span></div></div>
-<section class="tes"><div class="w"><blockquote>“Por fin entiendo mis números. Ahora me ocupo de vender.”</blockquote><cite>Cliente de ejemplo · Pyme de servicios</cite></div></section>
-<footer>Demo de landing page · hecha por Lakes Soluciones · cifras y testimonio ficticios</footer>
-<script>f.onsubmit=e=>{e.preventDefault();const d=new FormData(f);if(!d.get("n").trim()){er.textContent="Escribe tu nombre.";return}if(!/^\S+@\S+\.\S+$/.test(d.get("e"))){er.textContent="Revisa tu correo.";return}f.style.display="none";ok.style.display="block"}</script>
+<div style="position:relative">
+<nav><div class="w"><a class="brand" href="#"><span class="bi"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0B0C0F"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span>FIERRO CLUB</a>
+<div class="menu"><a href="#">Inicio</a><a href="#servicios">Servicios</a><a href="#clase">Entrenadores</a><a href="#contacto">Contacto</a></div>
+<a class="pill" href="#clase">Clase gratis</a></div></nav>
+<header class="hero">
+<svg class="art" viewBox="0 0 600 720" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#1a1a1f"/><stop offset="1" stop-color="#050506"/></linearGradient></defs>
+<rect x="380" y="70" width="170" height="220" fill="#FFB36B" opacity=".18" rx="6"/><path d="M380 180H550M465 70V290" stroke="#0B0C0F" stroke-width="6" opacity=".6"/>
+<g fill="url(#g)"><circle cx="380" cy="470" r="150"/><path d="M290 390c-30-110 30-170 90-170s120 60 90 170" fill="none" stroke="#0a0a0c" stroke-width="44" stroke-linecap="round"/></g>
+<circle cx="380" cy="470" r="150" fill="none" stroke="#FF8A3C" stroke-width="2" opacity=".45"/><path d="M300 400a110 110 0 0 1 120-60" fill="none" stroke="#FFB36B" stroke-width="3" opacity=".5" stroke-linecap="round"/>
+<g fill="#0a0a0c"><rect x="60" y="600" width="26" height="90" rx="4"/><rect x="92" y="585" width="22" height="120" rx="4"/><rect x="120" y="640" width="480" height="14"/><rect x="520" y="585" width="22" height="120" rx="4"/><rect x="548" y="600" width="26" height="90" rx="4"/></g>
+<rect x="0" y="690" width="600" height="30" fill="#050506"/></svg>
+<div class="w hc"><span class="badge"><i>●</i> Gimnasio n.º 1 de Valdivia</span>
+<h1>Sé la mejor versión de ti</h1>
+<p class="lead">Entrenamiento personalizado, profes de primer nivel y una comunidad que te empuja más lejos. Tu cambio parte hoy.</p>
+<div class="cta"><a class="pill" href="#clase">Empieza a entrenar →</a><a class="pill ghost" href="#servicios">Conoce más</a></div>
+<div class="stats"><div><b>1.200+</b><span>Socios activos</span></div><div><b>18</b><span>Profes certificados</span></div><div><b>96%</b><span>Cumple su meta</span></div></div></div>
+</header></div>
+<section class="sv" id="servicios"><div class="w"><span class="eb">Qué ofrecemos</span>
+<div class="sh"><h2>Entrenamiento para cada meta</h2><p>De la fuerza pura a la recuperación consciente: elige el camino que te hace avanzar.</p></div>
+<div class="grid">
+<div class="c"><div class="ic"><svg viewBox="0 0 24 24"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg></div><h3>Musculación</h3><p>Gana fuerza y masa muscular con programas de sobrecarga progresiva guiados por profes certificados.</p><a href="#clase">Ver más →</a></div>
+<div class="c o"><div class="ic"><svg viewBox="0 0 24 24"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1z"/></svg></div><h3>Cardio y HIIT</h3><p>Quema calorías y sube tu resistencia con sesiones de alta intensidad que no te dejan parar.</p><a href="#clase">Ver más →</a></div>
+<div class="c"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M5 20l4-6 3 2 3-2 4 6M9 14l3-5 3 5"/></svg></div><h3>Yoga y movilidad</h3><p>Mejora tu flexibilidad, equilibrio y foco con clases guiadas para cuerpo y mente.</p><a href="#clase">Ver más →</a></div>
+<div class="c o"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div><h3>Entrenador personal</h3><p>Atención uno a uno, a la medida de tu cuerpo, tu horario y tus ganas.</p><a href="#clase">Ver más →</a></div>
+<div class="c"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 14.5c3 0 6 1.5 6 4.5"/></svg></div><h3>Clases grupales</h3><p>Entrena en equipo: energía alta, comunidad y compromiso que se contagia.</p><a href="#clase">Ver más →</a></div>
+<div class="c o"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 7c-3-3-9-1-8 6 1 5 4 8 8 7 4 1 7-2 8-7 1-7-5-9-8-6zM12 7c0-2 1-4 3-5"/></svg></div><h3>Asesoría nutricional</h3><p>Planes de alimentación personalizados por nuestras nutricionistas para potenciar tus resultados.</p><a href="#clase">Ver más →</a></div>
+</div></div></section>
+<section class="free" id="clase"><div class="w fg"><div><span class="eb">Sin compromiso</span><h2>Reserva tu clase gratis</h2><p>Tu primer entrenamiento va por la casa. Conoce a tu profe, recorre el gimnasio y siente la energía antes de decidir.</p>
+<ul><li>Evaluación física personalizada</li><li>Entrenamiento de prueba guiado</li><li>Asesoría nutricional inicial</li></ul></div>
+<div class="fm"><form id="f" novalidate><label>Nombre completo<input name="n" autocomplete="name" placeholder="Camila Soto"></label>
+<div class="r"><label>Teléfono<input name="t" type="tel" autocomplete="tel" placeholder="+56 9 1234 5678"></label><label>Correo<input name="e" type="email" autocomplete="email" placeholder="tu@correo.cl"></label></div>
+<label>Servicio de interés<select name="s"><option>Musculación</option><option>Cardio y HIIT</option><option>Yoga y movilidad</option><option>Entrenador personal</option><option>Clases grupales</option><option>Asesoría nutricional</option></select></label>
+<p class="err" id="er" role="alert"></p><button class="pill">Quiero mi clase gratis →</button><p class="nt">Sin tarjeta. Cancela cuando quieras. Planes desde $24.990 al mes.</p></form>
+<div class="ok" id="ok"><h3>¡Listo, te esperamos!</h3><p>Simulado: no se envió nada. En una landing real, este contacto llegaría a tu correo, planilla o WhatsApp.</p></div></div></div></section>
+<footer id="contacto"><div class="w"><div class="fg4">
+<div><a class="brand" href="#"><span class="bi"><svg width="18" height="18" viewBox="0 0 24 24" fill="#0B0C0F"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span>FIERRO CLUB</a><p style="margin-top:16px">Donde la ambición se une al sudor. Entrenamiento de calidad, buenos profes y una comunidad que te empuja.</p><div class="soc"><span>IG</span><span>FB</span><span>YT</span><span>TT</span></div></div>
+<div><h4>Enlaces</h4><ul><li>Inicio</li><li>Servicios</li><li>Entrenadores</li><li>Planes</li><li>Contacto</li></ul></div>
+<div><h4>Horarios</h4><ul><li>Lun–Vie 6:00 – 22:30</li><li>Sábado 8:00 – 20:00</li><li>Domingo 9:00 – 14:00</li></ul></div>
+<div><h4>Contacto</h4><ul><li>Av. Picarte 1234, Valdivia</li><li>+56 9 1234 5678</li><li>hola@fierroclub.cl</li></ul></div></div>
+<div class="fb"><span>© 2026 Fierro Club · Demo de landing hecha por Lakes Soluciones · datos y cifras ficticios</span><span>Privacidad · Términos</span></div></div></footer>
+<script>f.onsubmit=e=>{e.preventDefault();const d=new FormData(f);if(!d.get("n").trim()){er.textContent="Escribe tu nombre.";return}if(d.get("t").replace(/\D/g,"").length<8){er.textContent="Revisa tu teléfono.";return}if(!/^\S+@\S+\.\S+$/.test(d.get("e"))){er.textContent="Revisa tu correo.";return}f.style.display="none";ok.style.display="block"}</script>
 </body></html>
