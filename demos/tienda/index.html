@@ -50,7 +50,7 @@ nav.cats a:hover{background:var(--wash)}nav.cats a.hot{background:var(--ink);col
 .sb.dark{background:var(--ink);color:#fff}.sb.blue{background:var(--blue);color:#fff}
 .sb h3{font-size:26px;line-height:1.05;letter-spacing:-.035em;font-weight:700;max-width:12ch}
 .sb .go{font-size:14px;font-weight:600;border-bottom:1.5px solid currentColor;align-self:flex-start;padding-bottom:1px}
-.sb svg{position:absolute;right:-8px;bottom:-8px;width:150px;height:auto;opacity:.95}
+.sb .ph2{position:absolute;right:0;top:0;bottom:0;width:46%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 45%);mask-image:linear-gradient(90deg,transparent,#000 45%)}.hb .art img{width:100%;height:340px;object-fit:cover;border-radius:2px}.sb svg{position:absolute;right:-8px;bottom:-8px;width:150px;height:auto;opacity:.95}
 /* beneficios */
 .perks{padding:16px 0 0}.perks .wrap{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin:0 auto;max-width:1200px;border-radius:2px}
 .perk{display:flex;gap:14px;align-items:center;padding:18px 22px;border-right:1px solid var(--line)}.perk:last-child{border:0}
@@ -158,10 +158,10 @@ aside h2{font-size:24px;letter-spacing:-.04em}.x{border:1px solid var(--line);ba
 
 <section class="hero"><div class="wrap">
  <div class="hb"><div><span class="tag">Ofertas de diciembre</span><h1>Todo para tu obra, a un clic.</h1><p>Herramientas, pinturas y materiales con retiro en tienda el mismo día. Hasta 40% en taladros y esmeriles.</p><a class="btn" href="#catalogo">Ver catálogo →</a></div>
- <div class="art" aria-hidden="true"><div data-ill='drill'></div></div></div>
+ <div class="art"><img src="img/taladro-mesa.webp" width="1100" height="731" alt="Taladro inalámbrico, tornillos y herramientas sobre una mesa de trabajo" fetchpriority="high"></div></div>
  <div class="side">
-  <div class="sb dark"><div><span class="tag" style="border-color:#555;color:var(--y)">Nuevo</span><h3 style="margin-top:12px">Set de herramientas del maestro</h3></div><a class="go" href="#catalogo" data-cat="Herramientas">Comprar</a><div data-ill='toolbox' class='ill'></div></div>
-  <div class="sb blue"><div><span class="tag" style="border-color:#7fa4d8">Pinturas</span><h3 style="margin-top:12px">Renueva tu casa este verano</h3></div><a class="go" href="#catalogo" data-cat="Pinturas">Ver pinturas</a><div data-ill='can' class='ill'></div></div>
+  <div class="sb dark"><div><span class="tag" style="border-color:#555;color:var(--y)">Nuevo</span><h3 style="margin-top:12px">Set de herramientas del maestro</h3></div><a class="go" href="#catalogo" data-cat="Herramientas">Comprar</a><img class="ph2" src="img/herramientas.webp" width="700" height="454" alt="Martillo, alicates y huincha sobre madera" loading="lazy"></div>
+  <div class="sb blue"><div><span class="tag" style="border-color:#7fa4d8">Pinturas</span><h3 style="margin-top:12px">Renueva tu casa este verano</h3></div><a class="go" href="#catalogo" data-cat="Pinturas">Ver pinturas</a><img class="ph2" src="img/pinturas.webp" width="700" height="394" alt="Tarros de pintura de varios colores" loading="lazy"></div>
  </div>
 </div></section>
 
@@ -217,7 +217,7 @@ aside h2{font-size:24px;letter-spacing:-.04em}.x{border:1px solid var(--line);ba
   <div><h4>Contacto</h4><p>Av. Ejemplo 1234, Santiago</p><p>+56 9 1234 5678</p><p>ventas@ferreteriawilly.cl</p><p>Lun a Sáb 9:00 a 19:00</p></div>
  </div>
  <div class="copy"><span>© 2026 Ferretería Willy · Datos de ejemplo</span><span>Demo de tienda online · Lakes Soluciones · Productos y precios ficticios</span></div>
-</div></footer>
+<p style="margin:16px 0 0;font-size:12px;opacity:.7">Fotos: <a href="https://unsplash.com/@anniespratt?utm_source=lakes_soluciones&utm_medium=referral" rel="noopener">Annie Spratt</a>, <a href="https://unsplash.com/@louishansel?utm_source=lakes_soluciones&utm_medium=referral" rel="noopener">Louis Hansel</a> y <a href="https://unsplash.com/@russn_fckr?utm_source=lakes_soluciones&utm_medium=referral" rel="noopener">russn_fckr</a> en <a href="https://unsplash.com/?utm_source=lakes_soluciones&utm_medium=referral" rel="noopener">Unsplash</a></p></div></footer>
 
 <div class="ov" id="ov"></div>
 <aside id="cart" aria-label="Carrito" aria-hidden="true"><header><h2>Tu carrito</h2><button class="x" id="close" aria-label="Cerrar">✕</button></header>
