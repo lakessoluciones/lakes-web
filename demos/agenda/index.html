@@ -23,7 +23,7 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:16px;paddi
 h1{font-size:clamp(44px,7vw,73px);line-height:1;letter-spacing:-.8px}
 .hero p.s{color:var(--dri);max-width:440px;margin:24px 0 32px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .ph{position:relative;border:1px solid var(--wal);border-radius:6px;overflow:hidden;min-height:380px;background:radial-gradient(120% 90% at 70% 20%,#3a2410 0%,#1d1106 55%,var(--coc) 100%);display:grid;place-items:center}
-.ph svg{width:62%;max-width:300px;height:auto}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ph .tag{position:absolute;left:12px;bottom:12px;background:var(--esp);border:1px solid var(--wal);border-radius:6px;padding:12px 16px}
 .ph .tag b{display:block;font-size:30px;font-weight:500;letter-spacing:-.2px;line-height:1.1}.ph .tag span{font-size:13px;color:var(--dri)}
 .ph .note{z-index:1;position:absolute;right:12px;top:12px;font:500 11px "Geist Mono",monospace;color:var(--dri);border:1px solid var(--wal);border-radius:9999px;padding:4px 10px}
@@ -76,10 +76,7 @@ footer{background:var(--coc);margin-top:72px;padding:32px 0;border-top:1px solid
 <h1>Te ves bien.<br>Sales seguro.</h1>
 <p class="s">Corte, barba y toalla caliente con hora marcada. Reserva en 30 segundos, sin llamadas ni esperas.</p>
 <div class="row"><a class="btn" href="#reservar">Reservar hora</a><a class="btn out" href="#servicios">Ver servicios</a></div></div>
-<div class="ph" role="img" aria-label="Espacio para la foto del local o de un barbero"><span class="note">Aquí va tu foto</span>
-<svg viewBox="0 0 120 220" aria-hidden="true"><defs><pattern id="p" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><rect width="20" height="40" fill="#fff1e0"/><rect x="20" width="10" height="40" fill="#ffb442"/><rect x="30" width="10" height="40" fill="#43392d"/></pattern></defs>
-<rect x="30" y="8" width="60" height="14" rx="7" fill="#ffb442"/><rect x="38" y="26" width="44" height="150" rx="22" fill="url(#p)" stroke="#fff1e0" stroke-width="2"/><rect x="30" y="178" width="60" height="14" rx="7" fill="#ffb442"/></svg>
-<div class="tag"><b>+8.000</b><span>clientes atendidos</span></div></div></header>
+<div class="ph"><img src="img/hero.webp" srcset="img/hero-sm.webp 500w, img/hero.webp 1000w" sizes="(max-width:900px) 100vw, 560px" width="1000" height="1500" alt="Sillones de barbero bajo lámparas colgantes en una barbería" fetchpriority="high"><div class="tag"><b>+8.000</b><span>clientes atendidos</span></div></div></header>
 
 <div class="stats"><div><b>+8K</b><span>Clientes felices</span></div><div><b>4</b><span>Barberos</span></div><div><b>96%</b><span>Vuelve a reservar</span></div><div><b>2018</b><span>Desde</span></div></div>
 
@@ -103,7 +100,7 @@ footer{background:var(--coc);margin-top:72px;padding:32px 0;border-top:1px solid
 <div class="panel"><div class="steps" id="st"><i></i><i></i><i></i><i></i></div><div id="v"></div><div class="nv"><button class="btn g" id="bk">Atrás</button><button class="btn" id="nx">Continuar</button></div></div></div>
 <p class="hint">Demo: la reserva es simulada. En producción se conecta a Cal.com o a tu calendario y envía correos de confirmación.</p></section>
 </div>
-<footer><div class="wrap"><span>© 2026 DC Barber Studio · Sitio de demostración</span><span>Lun–Vie 10:00–19:00 · Sáb 10:00–16:00</span></div></footer>
+<footer><div class="wrap"><span>© 2026 DC Barber Studio · Sitio de demostración</span><span>Lun–Vie 10:00–19:00 · Sáb 10:00–16:00</span></div><p style="font-size:12px;opacity:.7;margin:14px 0 0;text-align:center">Fotos de <a href="https://unsplash.com/@ninjason?utm_source=lakes_soluciones&utm_medium=referral" target="_blank" rel="noopener">Jason Leung</a> en <a href="https://unsplash.com/?utm_source=lakes_soluciones&amp;utm_medium=referral" target="_blank" rel="noopener">Unsplash</a>.</p></footer>
 
 <script>
 const IC={t:'<path d="M6 3a3 3 0 100 6 3 3 0 000-6zm0 12a3 3 0 100 6 3 3 0 000-6zM8.1 8.1L20 20M8.1 15.9L20 4"/>',b:'<path d="M5 9c0-4 3-6 7-6s7 2 7 6v3c0 5-3 9-7 9s-7-4-7-9zM8 13c1 1.5 2.5 2 4 2s3-.5 4-2"/>',h:'<path d="M5 20h14M7 20v-6a5 5 0 0110 0v6M12 4v3M9 6l1 2M15 6l-1 2"/>',c:'<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>'};

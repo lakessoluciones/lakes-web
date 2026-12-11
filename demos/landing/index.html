@@ -12,7 +12,7 @@ nav{position:absolute;left:0;right:0;z-index:5}nav .w{display:flex;align-items:c
 .pill{display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:#0B0C0F;font-weight:700;border-radius:99px;padding:11px 22px;font-size:14px;border:0;cursor:pointer;transition:.2s}.pill:hover{filter:brightness(1.08);transform:translateY(-1px)}
 .ghost{background:#1B1D23;color:#fff;border:1px solid var(--line)}
 .hero{position:relative;min-height:720px;overflow:hidden;background:radial-gradient(60% 70% at 78% 30%,#B85A1C 0,#5A2A12 38%,transparent 70%),linear-gradient(180deg,#14100D,#0B0C0F)}
-.hero svg.art{position:absolute;right:0;bottom:0;height:100%;width:62%;opacity:.95}
+.hero .art{position:absolute;right:0;bottom:0;height:100%;width:62%;object-fit:cover;opacity:.85}@media(max-width:900px){.hero .art{width:100%;opacity:.4}}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0B0C0F 8%,rgba(11,12,15,.55) 50%,transparent 80%),linear-gradient(0deg,#0B0C0F 0,transparent 25%)}
 .hc{position:relative;z-index:2;padding:190px 0 70px}
 .badge{display:inline-flex;gap:8px;align-items:center;background:#1B1D23cc;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font:700 11px Inter;letter-spacing:.08em;text-transform:uppercase}.badge i{color:var(--or);font-style:normal}
@@ -47,12 +47,7 @@ footer h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 
 <div class="menu"><a href="#">Inicio</a><a href="#servicios">Servicios</a><a href="#clase">Entrenadores</a><a href="#contacto">Contacto</a></div>
 <a class="pill" href="#clase">Clase gratis</a></div></nav>
 <header class="hero">
-<svg class="art" viewBox="0 0 600 720" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#1a1a1f"/><stop offset="1" stop-color="#050506"/></linearGradient></defs>
-<rect x="380" y="70" width="170" height="220" fill="#FFB36B" opacity=".18" rx="6"/><path d="M380 180H550M465 70V290" stroke="#0B0C0F" stroke-width="6" opacity=".6"/>
-<g fill="url(#g)"><circle cx="380" cy="470" r="150"/><path d="M290 390c-30-110 30-170 90-170s120 60 90 170" fill="none" stroke="#0a0a0c" stroke-width="44" stroke-linecap="round"/></g>
-<circle cx="380" cy="470" r="150" fill="none" stroke="#FF8A3C" stroke-width="2" opacity=".45"/><path d="M300 400a110 110 0 0 1 120-60" fill="none" stroke="#FFB36B" stroke-width="3" opacity=".5" stroke-linecap="round"/>
-<g fill="#0a0a0c"><rect x="60" y="600" width="26" height="90" rx="4"/><rect x="92" y="585" width="22" height="120" rx="4"/><rect x="120" y="640" width="480" height="14"/><rect x="520" y="585" width="22" height="120" rx="4"/><rect x="548" y="600" width="26" height="90" rx="4"/></g>
-<rect x="0" y="690" width="600" height="30" fill="#050506"/></svg>
+<img class="art" src="img/hero.webp" srcset="img/hero-sm.webp 900w, img/hero.webp 1800w" sizes="(max-width:900px) 100vw, 62vw" width="1800" height="1200" alt="Sala de pesas con rack de sentadillas y barras" fetchpriority="high">
 <div class="w hc"><span class="badge"><i>●</i> Gimnasio n.º 1 de Valdivia</span>
 <h1>Sé la mejor versión de ti</h1>
 <p class="lead">Entrenamiento personalizado, profes de primer nivel y una comunidad que te empuja más lejos. Tu cambio parte hoy.</p>
@@ -81,6 +76,6 @@ footer h4{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 
 <div><h4>Enlaces</h4><ul><li>Inicio</li><li>Servicios</li><li>Entrenadores</li><li>Planes</li><li>Contacto</li></ul></div>
 <div><h4>Horarios</h4><ul><li>Lun–Vie 6:00 – 22:30</li><li>Sábado 8:00 – 20:00</li><li>Domingo 9:00 – 14:00</li></ul></div>
 <div><h4>Contacto</h4><ul><li>Av. Picarte 1234, Valdivia</li><li>+56 9 1234 5678</li><li>hola@fierroclub.cl</li></ul></div></div>
-<div class="fb"><span>© 2026 Fierro Club · Demo de landing hecha por Lakes Soluciones · datos y cifras ficticios</span><span>Privacidad · Términos</span></div></div></footer>
+<div class="fb"><span>© 2026 Fierro Club · Demo de landing hecha por Lakes Soluciones · datos y cifras ficticios</span><span>Privacidad · Términos</span></div></div><p style="font-size:12px;opacity:.7;margin:14px 0 0;text-align:center">Fotos de <a href="https://unsplash.com/@stillsbymirko?utm_source=lakes_soluciones&utm_medium=referral" target="_blank" rel="noopener">Mirko Meister</a> en <a href="https://unsplash.com/?utm_source=lakes_soluciones&amp;utm_medium=referral" target="_blank" rel="noopener">Unsplash</a>.</p></footer>
 <script>f.onsubmit=e=>{e.preventDefault();const d=new FormData(f);if(!d.get("n").trim()){er.textContent="Escribe tu nombre.";return}if(d.get("t").replace(/\D/g,"").length<8){er.textContent="Revisa tu teléfono.";return}if(!/^\S+@\S+\.\S+$/.test(d.get("e"))){er.textContent="Revisa tu correo.";return}f.style.display="none";ok.style.display="block"}</script>
 </body></html>

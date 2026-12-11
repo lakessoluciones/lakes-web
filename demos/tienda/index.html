@@ -44,13 +44,13 @@ nav.cats a:hover{background:var(--wash)}nav.cats a.hot{background:var(--ink);col
 .hb p{max-width:34ch;font-size:17px}
 .btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border:0;border-radius:99px;height:48px;padding:0 26px;font-weight:600;margin-top:26px}
 .btn:hover{background:#2a2c31}.btn.out{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}.btn.out:hover{background:var(--ink);color:#fff}
-.hb .art{display:grid;place-items:center}.hb .art svg,.wide .art svg{background:#fff;border-radius:50%;padding:9%;box-sizing:border-box}.hb .art svg{width:100%;max-width:380px;height:auto}
+.hb .art{display:grid;place-items:center}.hb .art svg,.wide .art svg{background:#fff;border-radius:50%;padding:9%;box-sizing:border-box}.hb .art svg{width:100%;max-width:380px;height:auto}.hb .art img{width:100%;height:auto;max-width:520px;aspect-ratio:4/3;object-fit:cover;border-radius:4px;border:1.5px solid var(--ink)}
 .side{display:grid;gap:16px}
 .sb{border-radius:2px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;min-height:202px;position:relative;overflow:hidden}
 .sb.dark{background:var(--ink);color:#fff}.sb.blue{background:var(--blue);color:#fff}
 .sb h3{font-size:26px;line-height:1.05;letter-spacing:-.035em;font-weight:700;max-width:12ch}
 .sb .go{font-size:14px;font-weight:600;border-bottom:1.5px solid currentColor;align-self:flex-start;padding-bottom:1px}
-.sb svg{position:absolute;right:-8px;bottom:-8px;width:150px;height:auto;opacity:.95}
+.sb svg{position:absolute;right:-8px;bottom:-8px;width:150px;height:auto;opacity:.95}.sb img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5;mix-blend-mode:luminosity}.sb.dark img.bg{opacity:.6}.sb>*:not(img){position:relative;z-index:1}
 /* beneficios */
 .perks{padding:16px 0 0}.perks .wrap{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin:0 auto;max-width:1200px;border-radius:2px}
 .perk{display:flex;gap:14px;align-items:center;padding:18px 22px;border-right:1px solid var(--line)}.perk:last-child{border:0}
@@ -88,7 +88,7 @@ section.sec{padding:64px 0 0}
 .wide .t{padding:44px}.wide h2{font-size:clamp(28px,4vw,46px);line-height:1.02;letter-spacing:-.045em;font-weight:800;margin:14px 0 10px}.wide h2 em{font-style:normal;color:var(--y)}
 .wide p{color:#bdbfc5;max-width:42ch}.wide .btn{background:var(--y);color:var(--ink)}.wide .btn:hover{background:var(--y2)}
 .wide .tag{border-color:#555;color:var(--y)}
-.wide .art{background:var(--y);align-self:stretch;display:grid;place-items:center;padding:20px}.wide .art svg{width:100%;max-width:300px;height:auto}
+.wide .art{background:var(--y);align-self:stretch;position:relative;min-height:260px}.wide .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.wide .art svg{width:100%;max-width:300px;height:auto}
 /* riel ofertas */
 .rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:2px}
 .rail::-webkit-scrollbar{display:none}
@@ -140,13 +140,13 @@ aside h2{font-size:24px;letter-spacing:-.04em}.x{border:1px solid var(--line);ba
 }
 @media(max-width:700px){
  .bar{grid-template-columns:1fr auto;gap:12px}.search{grid-column:1/-1;order:3;max-width:none}
- .hb{grid-template-columns:1fr;padding:30px 24px;min-height:0}.hb .art{display:none}
+ .hb{grid-template-columns:1fr;padding:30px 24px;min-height:0}.hb .art{margin-top:24px}
  .side{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.card{padding:10px 10px 14px}.card h3{font-size:14px}
- .wide{grid-template-columns:1fr}.wide .art{display:none}.wide .t{padding:30px 24px}
+ .wide{grid-template-columns:1fr}.wide .art{min-height:170px;order:-1}.wide .t{padding:30px 24px}
  .info .wrap>span:last-child{display:none}.nl{padding:30px 24px}.fg{grid-template-columns:1fr}
  .cartbtn span{display:none}
 }
-</style></head><body>
+.cr a{display:inline;padding:0;margin:0;text-decoration:underline}</style></head><body>
 <div class="lk"><a href="https://lakessoluciones.cl/#demos">← Demo hecha por lakes_</a><a href="https://lakessoluciones.cl/">Quiero algo así →</a></div>
 <div class="info"><div class="wrap"><span>Lun a Sáb <b>9:00 a 19:00</b> · Dom <b>10:00 a 14:00</b></span><span>Llámanos <b>+56 9 1234 5678</b> · Av. Ejemplo 1234, Santiago</span></div></div>
 <header class="top"><div class="wrap bar">
@@ -158,10 +158,10 @@ aside h2{font-size:24px;letter-spacing:-.04em}.x{border:1px solid var(--line);ba
 
 <section class="hero"><div class="wrap">
  <div class="hb"><div><span class="tag">Ofertas de diciembre</span><h1>Todo para tu obra, a un clic.</h1><p>Herramientas, pinturas y materiales con retiro en tienda el mismo día. Hasta 40% en taladros y esmeriles.</p><a class="btn" href="#catalogo">Ver catálogo →</a></div>
- <div class="art" aria-hidden="true"><div data-ill='drill'></div></div></div>
+ <div class="art"><img src="img/hero.webp" srcset="img/hero-sm.webp 500w, img/hero.webp 1000w" sizes="(max-width:900px) 90vw, 520px" width="1000" height="667" alt="Taladro amarillo sobre una mesa de trabajo con herramientas" fetchpriority="high"></div></div>
  <div class="side">
-  <div class="sb dark"><div><span class="tag" style="border-color:#555;color:var(--y)">Nuevo</span><h3 style="margin-top:12px">Set de herramientas del maestro</h3></div><a class="go" href="#catalogo" data-cat="Herramientas">Comprar</a><div data-ill='toolbox' class='ill'></div></div>
-  <div class="sb blue"><div><span class="tag" style="border-color:#7fa4d8">Pinturas</span><h3 style="margin-top:12px">Renueva tu casa este verano</h3></div><a class="go" href="#catalogo" data-cat="Pinturas">Ver pinturas</a><div data-ill='can' class='ill'></div></div>
+  <div class="sb dark"><div><span class="tag" style="border-color:#555;color:var(--y)">Nuevo</span><h3 style="margin-top:12px">Set de herramientas del maestro</h3></div><a class="go" href="#catalogo" data-cat="Herramientas">Comprar</a><img class="bg" src="img/herramientas.webp" width="700" height="467" alt="Caja con herramientas manuales" loading="lazy" decoding="async"></div>
+  <div class="sb blue"><div><span class="tag" style="border-color:#7fa4d8">Pinturas</span><h3 style="margin-top:12px">Renueva tu casa este verano</h3></div><a class="go" href="#catalogo" data-cat="Pinturas">Ver pinturas</a><img class="bg" src="img/pinturas.webp" width="700" height="489" alt="Rodillo pintando una pared de azul" loading="lazy" decoding="async"></div>
  </div>
 </div></section>
 
@@ -184,7 +184,7 @@ aside h2{font-size:24px;letter-spacing:-.04em}.x{border:1px solid var(--line);ba
 </div></section>
 
 <section class="sec"><div class="wrap">
- <div class="wide"><div class="t"><span class="tag">Solo esta semana</span><h2>Taladros y esmeriles hasta <em>40% off</em></h2><p>Marcas de confianza, garantía y repuestos en tienda. Hasta agotar stock.</p><a class="btn" href="#ofertas">Ver ofertas →</a></div><div class="art" aria-hidden="true"><div data-ill='grinder'></div></div></div>
+ <div class="wide"><div class="t"><span class="tag">Solo esta semana</span><h2>Taladros y esmeriles hasta <em>40% off</em></h2><p>Marcas de confianza, garantía y repuestos en tienda. Hasta agotar stock.</p><a class="btn" href="#ofertas">Ver ofertas →</a></div><div class="art"><img src="img/oferta.webp" width="900" height="600" alt="Pasillo de ferretería con estantes de herramientas y fijaciones" loading="lazy" decoding="async"></div></div>
 </div></section>
 
 <section class="sec" id="ofertas"><div class="wrap">
@@ -217,6 +217,7 @@ aside h2{font-size:24px;letter-spacing:-.04em}.x{border:1px solid var(--line);ba
   <div><h4>Contacto</h4><p>Av. Ejemplo 1234, Santiago</p><p>+56 9 1234 5678</p><p>ventas@ferreteriawilly.cl</p><p>Lun a Sáb 9:00 a 19:00</p></div>
  </div>
  <div class="copy"><span>© 2026 Ferretería Willy · Datos de ejemplo</span><span>Demo de tienda online · Lakes Soluciones · Productos y precios ficticios</span></div>
+<p class="cr" style="font-size:12px;opacity:.7;margin:0;padding:12px 0 24px;text-align:left;color:#bdbfc5;max-width:none">Fotos de <a href="https://unsplash.com/@abject?utm_source=lakes_soluciones&utm_medium=referral" target="_blank" rel="noopener">benjamin lehman</a>, <a href="https://unsplash.com/@tekton_tools?utm_source=lakes_soluciones&utm_medium=referral" target="_blank" rel="noopener">Tekton</a>, <a href="https://unsplash.com/@themephotos?utm_source=lakes_soluciones&utm_medium=referral" target="_blank" rel="noopener">Theme Photos</a>, <a href="https://unsplash.com/@oksdesign?utm_source=lakes_soluciones&utm_medium=referral" target="_blank" rel="noopener">Oxana Melis</a> en <a href="https://unsplash.com/?utm_source=lakes_soluciones&amp;utm_medium=referral" target="_blank" rel="noopener">Unsplash</a>.</p>
 </div></footer>
 
 <div class="ov" id="ov"></div>
