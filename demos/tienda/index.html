@@ -146,7 +146,41 @@ aside h2{font-size:24px;letter-spacing:-.04em}.x{border:1px solid var(--line);ba
  .info .wrap>span:last-child{display:none}.nl{padding:30px 24px}.fg{grid-template-columns:1fr}
  .cartbtn span{display:none}
 }
-.cr a{display:inline;padding:0;margin:0;text-decoration:underline}</style></head><body>
+.cr a{display:inline;padding:0;margin:0;text-decoration:underline}
+[hidden]{display:none!important}
+/* vista de producto */
+.crumb{font-size:13px;color:var(--muted);padding:22px 0 18px}.crumb a:hover{color:var(--ink);text-decoration:underline}.crumb span{margin:0 6px}
+.pd{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:start}
+.pimg{position:relative;background:var(--wash);border-radius:2px;aspect-ratio:1/1;overflow:hidden}.pimg img{width:100%;height:100%;object-fit:cover;display:block}.pimg .badge{left:14px;top:14px;font-size:12px;padding:4px 11px}
+.pinfo h1{font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.04em;font-weight:800;margin:6px 0 12px}
+.pinfo .stars{margin-bottom:18px}.pinfo .pr{margin-bottom:6px}.pinfo .price{font-size:34px}.pinfo .old{font-size:17px}
+.pinfo .dsc{color:#3b3d42;margin:16px 0 20px;max-width:52ch}
+.stock{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:20px}.stock i{width:9px;height:9px;border-radius:50%;background:#1e9e4a}
+.buyrow{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.qty{display:flex;align-items:center;border:1.5px solid var(--ink);border-radius:99px;height:50px}.qty button{width:46px;height:100%;border:0;background:none;font-size:20px;border-radius:99px}.qty button:hover{background:var(--wash)}.qty input{width:44px;text-align:center;border:0;outline:0;background:none;font-weight:600;-moz-appearance:textfield}.qty input::-webkit-outer-spin-button,.qty input::-webkit-inner-spin-button{-webkit-appearance:none}
+.btn2{height:50px;border-radius:99px;border:0;padding:0 26px;font-weight:600;background:var(--y)}.btn2:hover{background:var(--y2)}.btn2.dk{background:var(--ink);color:#fff}.btn2.dk:hover{background:var(--blue)}
+.mini{margin-top:26px;border-top:1px solid var(--line)}.mini div{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.mini b{font-weight:600}.mini span{color:var(--muted)}
+.specs{width:100%;max-width:640px;border-collapse:collapse;font-size:14px}.specs td{padding:11px 0;border-bottom:1px solid var(--line)}.specs td:first-child{color:var(--muted);width:42%}
+.vsec{margin-top:56px}.vsec h2{font-size:26px;letter-spacing:-.04em;margin-bottom:16px}
+a.ph{text-decoration:none}.card h3 a:hover{text-decoration:underline}
+/* pago */
+.steps{display:flex;gap:10px;margin:26px 0 24px;font:500 12px "Geist Mono";letter-spacing:.06em;text-transform:uppercase;flex-wrap:wrap}.steps span{padding:7px 14px;border:1px solid var(--line);border-radius:99px;color:var(--muted)}.steps .on{background:var(--ink);color:var(--y);border-color:var(--ink)}.steps .dn{color:var(--ink);border-color:var(--ink)}
+.ck{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+.ck h2{font-size:26px;letter-spacing:-.04em;margin-bottom:6px}.ck .sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.fld{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fld .full{grid-column:1/-1}
+.fld label{display:block;font-size:13px;font-weight:500}.fld input,.fld select{width:100%;height:46px;margin-top:5px;border:1px solid #cfd0d4;border-radius:2px;padding:0 12px;background:#fff;outline:0}.fld input:focus,.fld select:focus{border-color:var(--ink);box-shadow:0 0 0 3px rgba(255,194,26,.45)}
+.opt{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:2px;padding:14px 16px;margin-top:10px;cursor:pointer}.opt:has(input:checked){border-color:var(--ink);background:#FFFCF2}.opt input{margin-top:4px;accent-color:#111}.opt b{display:block;font-weight:600}.opt span{font-size:13px;color:var(--muted)}.opt em{margin-left:auto;font-style:normal;font-weight:600;white-space:nowrap}
+.ck h3{font-size:17px;margin:26px 0 4px;letter-spacing:-.02em}
+.sumbox{border:1px solid var(--line);border-radius:2px;padding:22px;position:sticky;top:150px}.sumbox h3{margin:0 0 12px;font-size:18px}
+.sl{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}.sl .t{width:52px;height:52px;border-radius:2px;overflow:hidden;background:var(--wash)}.sl img{width:100%;height:100%;object-fit:cover}.sl small{color:var(--muted);display:block}
+.sr{display:flex;justify-content:space-between;padding:7px 0;font-size:14px}.sr.t{font-size:20px;font-weight:700;letter-spacing:-.03em;border-top:1px solid var(--line);margin-top:8px;padding-top:14px}
+.demo{font:400 12px "Geist Mono";color:var(--muted);background:var(--wash);border-radius:2px;padding:10px 12px;margin-top:14px}
+.actions{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}.btn2.lk2{background:none;border:1.5px solid var(--ink)}
+.done{text-align:center;max-width:620px;margin:40px auto}.done .okc{width:64px;height:64px;border-radius:50%;background:var(--y);display:grid;place-items:center;margin:0 auto 16px;font-size:30px}.done h1{font-size:34px;letter-spacing:-.04em}.done p{color:var(--muted);margin-top:8px}.done .ord{display:inline-block;font:500 14px "Geist Mono";background:var(--wash);border-radius:99px;padding:6px 16px;margin:16px 0}
+.spin{display:inline-block;width:16px;height:16px;border:2px solid #fff;border-top-color:transparent;border-radius:50%;animation:sp .7s linear infinite;vertical-align:-3px;margin-right:8px}@keyframes sp{to{transform:rotate(360deg)}}
+@media(max-width:900px){.pd,.ck{grid-template-columns:1fr;gap:28px}.sumbox{position:static}}
+@media(max-width:600px){.fld{grid-template-columns:1fr}.pinfo .price{font-size:28px}.buyrow .btn2{flex:1}}
+</style></head><body>
 <div class="lk"><a href="https://lakessoluciones.cl/#demos">← Demo hecha por lakes_</a><a href="https://lakessoluciones.cl/">Quiero algo así →</a></div>
 <div class="info"><div class="wrap"><span>Lun a Sáb <b>9:00 a 19:00</b> · Dom <b>10:00 a 14:00</b></span><span>Llámanos <b>+56 9 1234 5678</b> · Av. Ejemplo 1234, Santiago</span></div></div>
 <header class="top"><div class="wrap bar">
@@ -209,6 +243,9 @@ aside h2{font-size:24px;letter-spacing:-.04em}.x{border:1px solid var(--line);ba
 <section class="sec"><div class="wrap"><div class="nl"><h2>Ofertas directo a tu correo</h2>
  <form id="nlf"><input type="email" required placeholder="tu@correo.cl" aria-label="Correo"><button>Suscribirme</button></form></div></div></section>
 
+<section class="sec view" id="v-prod" hidden><div class="wrap" id="pbox"></div></section>
+<section class="sec view" id="v-chk" hidden><div class="wrap" id="cbox"></div></section>
+
 <footer><div class="wrap">
  <div class="fg">
   <div><a class="brand" href="/"><i>W</i><span>Ferretería Willy<small>Desde 1998</small></span></a><p>Tu ferretería de confianza: herramientas, materiales y buen consejo para cada proyecto.</p><div class="pays"><span>Webpay</span><span>Visa</span><span>Mastercard</span><span>Transferencia</span></div></div>
@@ -224,7 +261,7 @@ aside h2{font-size:24px;letter-spacing:-.04em}.x{border:1px solid var(--line);ba
 <aside id="cart" aria-label="Carrito" aria-hidden="true"><header><h2>Tu carrito</h2><button class="x" id="close" aria-label="Cerrar">✕</button></header>
 <div class="items" id="items"></div>
 <div class="free" id="free"></div>
-<div class="foot"><div class="tot"><span>Total</span><span id="tot">$0</span></div><button class="pay" id="pay">Pagar (simulado)</button><p class="note">Aquí iría Webpay o MercadoPago.</p></div></aside>
+<div class="foot"><div class="tot"><span>Total</span><span id="tot">$0</span></div><button class="pay" id="pay">Continuar con la compra</button><p class="note">Envío y pago simulados: no se cobra nada.</p></div></aside>
 
 <script>
 const star=c=>`<svg viewBox="0 0 24 24" fill="${c}"><path d="M12 2l3 6.9 7.500.7-5.700 4.900 1.700 7.300L12 17.800 5.500 21.800l1.700-7.300L1.500 9.600 9 8.900z"/></svg>`;
@@ -291,7 +328,7 @@ $("#cg").innerHTML=CATS.map(c=>`<a class="cc" href="#catalogo" data-cat="${c[0]}
 const cats=["Todos",...CATS.map(c=>c[0])];
 function chips(){$("#filters").innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c==cat}" data-c="${c}">${c}</button>`).join("")}
 function cardH(p,i){const off=p[3]?Math.round((1-p[2]/p[3])*100):0;
- return `<article class="card"><div class="ph">${p[8]?'<span class="badge n">NUEVO</span>':off?`<span class="badge">-${off}%</span>`:""}${pic(i,1)}</div><span class="brandn">${p[5]}</span><h3>${p[0]}</h3><div class="stars">${stars(p[6])}<span>(${p[7]})</span></div><div class="pr"><span class="price">${clp(p[2])}</span>${p[3]?`<span class="old">${clp(p[3])}</span>`:""}</div><button class="add" data-i="${i}">Agregar al carrito</button></article>`}
+ return `<article class="card"><a class="ph" href="#/producto/${i}" aria-label="Ver ${p[0]}">${p[8]?'<span class="badge n">NUEVO</span>':off?`<span class="badge">-${off}%</span>`:""}${pic(i,1)}</a><span class="brandn">${p[5]}</span><h3><a href="#/producto/${i}">${p[0]}</a></h3><div class="stars">${stars(p[6])}<span>(${p[7]})</span></div><div class="pr"><span class="price">${clp(p[2])}</span>${p[3]?`<span class="old">${clp(p[3])}</span>`:""}</div><button class="add" data-i="${i}">Agregar al carrito</button></article>`}
 function draw(){const t=term.toLowerCase();
  const l=P.map((p,i)=>[p,i]).filter(([p])=>(cat=="Todos"||p[1]==cat)&&(!t||(p[0]+p[1]+p[5]).toLowerCase().includes(t)));
  $("#grid").innerHTML=l.length?l.map(([p,i])=>cardH(p,i)).join(""):'<p class="none">No encontramos productos con esa búsqueda.</p>';
@@ -310,8 +347,71 @@ function render(){const ks=Object.keys(cart).filter(k=>P[k]);const n=ks.reduce((
 $("#items").onclick=e=>{const d=e.target.dataset;if(d.p){cart[d.p]++}else if(d.m){if(--cart[d.m]<=0)delete cart[d.m]}else return;save()};
 function open(v){$("#cart").classList.toggle("on",v);$("#ov").classList.toggle("on",v);$("#cart").setAttribute("aria-hidden",!v)}
 $("#open").onclick=()=>open(true);$("#close").onclick=$("#ov").onclick=()=>open(false);document.addEventListener("keydown",e=>e.key=="Escape"&&open(false));
-$("#pay").onclick=()=>{cart={};save();$("#free").style.display="none";$("#items").innerHTML='<div class="ok"><h2>¡Pedido recibido!</h2><p>Es una simulación: no se cobró nada. En una tienda real, aquí llegaría el correo de confirmación y el pedido a tu panel.</p></div>'};
+$("#pay").onclick=()=>{open(false);ck.step=1;location.hash="#/pago"};
 $("#nlf").onsubmit=e=>{e.preventDefault();e.target.outerHTML='<p class="nlok">¡Listo! (simulado) Ya estás suscrito.</p>'};
 document.querySelectorAll('[data-ill]').forEach(e=>{e.outerHTML=I[e.dataset.ill].replace('<svg','<svg'+(e.classList.contains('ill')?'':' style="width:100%;height:auto"'))});
 draw();render();
+/* ===== vista de producto, envío y pago (simulados) ===== */
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const DESC={Herramientas:"Herramienta de uso diario pensada para el taller y la obra: robusta, cómoda de usar y con repuestos disponibles en tienda.",Pinturas:"Producto de buen rendimiento y cobertura pareja para terminaciones limpias en interior y exterior.",Fijaciones:"Fijación de calidad para trabajos en madera, tabiquería y albañilería. Se vende lista para usar.",Gasfitería:"Para instalaciones y reparaciones de agua en el hogar. Material probado y de fácil instalación.",Electricidad:"Material eléctrico con certificación, ideal para el hogar y pequeñas obras.",Seguridad:"Elemento de protección personal para trabajar con tranquilidad. Cumple lo que pide una obra seria."};
+let ck={step:1,envio:"dom",pago:"webpay",d:{},order:null};
+const subt=()=>Object.keys(cart).filter(k=>P[k]).reduce((a,k)=>a+cart[k]*P[k][2],0);
+const shipC=()=>ck.envio=="ret"?0:(subt()>=50000?0:3990);
+const PAYN={webpay:"Webpay (débito o crédito)",card:"Tarjeta de crédito o débito",transf:"Transferencia bancaria"};
+function prodView(i){const p=P[i],off=p[3]?Math.round((1-p[2]/p[3])*100):0,rel=P.map((x,k)=>[x,k]).filter(([x,k])=>k!=i&&x[1]==p[1]).slice(0,4);
+ const more=rel.length<4?rel.concat(P.map((x,k)=>[x,k]).filter(([x,k])=>k!=i&&x[1]!=p[1]).slice(0,4-rel.length)):rel;
+ $("#pbox").innerHTML=`<nav class="crumb" aria-label="Ruta"><a href="#catalogo">Inicio</a><span>/</span><a href="#catalogo" data-cat="${p[1]}">${p[1]}</a><span>/</span>${esc(p[0])}</nav>
+ <div class="pd"><div class="pimg">${p[8]?'<span class="badge n">NUEVO</span>':off?`<span class="badge">-${off}%</span>`:""}<img src="/img/p/${IMG[i]}.webp" alt="${esc(p[0])}" width="640" height="640"></div>
+ <div class="pinfo"><span class="brandn">${p[5]}</span><h1>${esc(p[0])}</h1><div class="stars">${stars(p[6])}<span>(${p[7]} reseñas)</span></div>
+ <div class="pr"><span class="price">${clp(p[2])}</span>${p[3]?`<span class="old">${clp(p[3])}</span>`:""}</div>
+ <p class="dsc">${DESC[p[1]]}</p><div class="stock"><i></i>Disponible · retiro en tienda en 2 horas</div>
+ <div class="buyrow"><div class="qty"><button type="button" data-qm aria-label="Menos">−</button><input id="qv" type="number" min="1" max="20" value="1" aria-label="Cantidad"><button type="button" data-qp aria-label="Más">+</button></div>
+ <button class="btn2" data-addq="${i}">Agregar al carrito</button><button class="btn2 dk" data-buy="${i}">Comprar ahora</button></div>
+ <div class="mini"><div><b>Despacho a domicilio</b><span>Gratis sobre $50.000</span></div><div><b>Garantía</b><span>6 meses en herramientas eléctricas</span></div></div></div></div>
+ <div class="vsec"><h2>Detalles</h2><table class="specs"><tr><td>Marca</td><td>${p[5]}</td></tr><tr><td>Categoría</td><td>${p[1]}</td></tr><tr><td>Código</td><td>FW-${String(1000+ +i)}</td></tr><tr><td>Stock</td><td>20 unidades en tienda</td></tr></table></div>
+ <div class="vsec"><h2>También te puede interesar</h2><div class="grid">${more.map(([x,k])=>cardH(x,k)).join("")}</div></div>`}
+function sumH(items,sb,sh){return `<div class="sumbox"><h3>Resumen del pedido</h3>${items.map(([k,q])=>`<div class="sl"><div class="t">${pic(k)}</div><div>${esc(P[k][0])}<small>Cantidad: ${q}</small></div><b>${clp(P[k][2]*q)}</b></div>`).join("")}
+ <div class="sr" style="margin-top:8px"><span>Subtotal</span><span>${clp(sb)}</span></div><div class="sr"><span>Envío</span><span>${sh?clp(sh):"Gratis"}</span></div><div class="sr t"><span>Total</span><span>${clp(sb+sh)}</span></div></div>`}
+function stepsH(n){return `<div class="steps"><span class="dn">1 · Carrito</span><span class="${n==1?"on":"dn"}">2 · Envío</span><span class="${n==2?"on":n>2?"dn":""}">3 · Pago</span><span class="${n==3?"on":""}">4 · Listo</span></div>`}
+function chkView(){const d=ck.d,ks=Object.keys(cart).filter(k=>P[k]);
+ if(ck.step==3&&ck.order){const o=ck.order;$("#cbox").innerHTML=stepsH(3)+`<div class="ck"><div class="done"><div class="okc">✓</div><h1>¡Gracias por tu compra, ${esc(o.d.nombre||"cliente")}!</h1><p>Tu pedido fue recibido. Te enviamos la confirmación a <b>${esc(o.d.correo||"tu correo")}</b> (simulado).</p><span class="ord">Pedido ${o.n}</span><p>${o.envio=="ret"?"Retiro en tienda: Av. Ejemplo 1234, Santiago. Te avisamos cuando esté listo (aprox. 2 horas).":`Despacho a ${esc(o.d.direccion||"tu dirección")}, ${esc(o.d.comuna||"")}. Llega en 1 a 3 días hábiles.`}</p><p>Pago: ${PAYN[o.pago]}</p>
+ <div class="demo">Esto es una demo: no se cobró nada ni se envió ningún correo.</div><div class="actions" style="justify-content:center"><a class="btn2 dk" href="#catalogo" style="display:grid;place-items:center">Seguir comprando</a></div></div>${sumH(o.items,o.sb,o.sh)}</div>`;return}
+ if(!ks.length){$("#cbox").innerHTML=`<div class="done"><h1>Tu carrito está vacío</h1><p>Agrega productos para continuar con la compra.</p><div class="actions" style="justify-content:center"><a class="btn2 dk" href="#catalogo" style="display:grid;place-items:center">Ver catálogo</a></div></div>`;return}
+ const items=ks.map(k=>[k,cart[k]]),sb=subt(),sh=shipC();let form;
+ if(ck.step==1){form=`<form id="f1"><h2>Datos y envío</h2><p class="sub">Usa datos de ejemplo, es una simulación.</p>
+ <div class="fld"><label class="full">Nombre completo<input name="nombre" required autocomplete="off" value="${esc(d.nombre||"")}"></label><label>Correo<input name="correo" type="email" required value="${esc(d.correo||"")}"></label><label>Teléfono<input name="fono" type="tel" required value="${esc(d.fono||"")}" placeholder="+56 9"></label></div>
+ <h3>Cómo quieres recibirlo</h3>
+ <label class="opt"><input type="radio" name="envio" value="dom" ${ck.envio=="dom"?"checked":""}><div><b>Despacho a domicilio</b><span>1 a 3 días hábiles</span></div><em>${sb>=50000?"Gratis":"$3.990"}</em></label>
+ <label class="opt"><input type="radio" name="envio" value="ret" ${ck.envio=="ret"?"checked":""}><div><b>Retiro en tienda</b><span>Av. Ejemplo 1234, Santiago · listo en 2 horas</span></div><em>Gratis</em></label>
+ <div id="addr" ${ck.envio=="ret"?"hidden":""}><h3>Dirección de despacho</h3><div class="fld"><label>Región<select name="region">${["Metropolitana","Valparaíso","Biobío","Los Ríos","Los Lagos","Otra"].map(r=>`<option ${d.region==r?"selected":""}>${r}</option>`).join("")}</select></label><label>Comuna<input name="comuna" value="${esc(d.comuna||"")}" ${ck.envio=="dom"?"required":""}></label><label class="full">Calle y número<input name="direccion" value="${esc(d.direccion||"")}" ${ck.envio=="dom"?"required":""}></label></div></div>
+ <div class="actions"><button type="button" class="btn2 lk2" id="back">← Volver al carrito</button><button class="btn2 dk">Continuar al pago</button></div></form>`}
+ else{form=`<form id="f2"><h2>Pago</h2><p class="sub">Todo simulado: no ingreses datos reales.</p>
+ <label class="opt"><input type="radio" name="pago" value="webpay" ${ck.pago=="webpay"?"checked":""}><div><b>Webpay</b><span>Débito o crédito. Aquí iría la ventana de Transbank.</span></div></label>
+ <label class="opt"><input type="radio" name="pago" value="card" ${ck.pago=="card"?"checked":""}><div><b>Tarjeta de crédito o débito</b><span>Visa, Mastercard</span></div></label>
+ <div id="cf" ${ck.pago=="card"?"":"hidden"}><div class="fld" style="margin-top:10px"><label class="full">Número de tarjeta<input id="cn" inputmode="numeric" maxlength="19" placeholder="4242 4242 4242 4242" autocomplete="off"></label><label>Vencimiento<input id="ce" inputmode="numeric" maxlength="5" placeholder="MM/AA" autocomplete="off"></label><label>CVV<input inputmode="numeric" maxlength="3" placeholder="123" autocomplete="off"></label></div></div>
+ <label class="opt"><input type="radio" name="pago" value="transf" ${ck.pago=="transf"?"checked":""}><div><b>Transferencia bancaria</b><span>Te mostramos los datos al terminar (ficticios).</span></div></label>
+ <div class="demo">${ck.envio=="ret"?"Retiro en tienda":"Despacho a "+esc(d.direccion||"")+", "+esc(d.comuna||"")} · ${esc(d.nombre||"")}</div>
+ <div class="actions"><button type="button" class="btn2 lk2" id="back">← Volver a envío</button><button class="btn2 dk" id="paybtn">Pagar ${clp(sb+sh)} (simulado)</button></div></form>`}
+ $("#cbox").innerHTML=stepsH(ck.step)+`<div class="ck"><div>${form}</div>${sumH(items,sb,sh)}</div>`}
+function route(){const h=location.hash,m=h.match(/^#\/producto\/(\d+)$/),secs=document.querySelectorAll("body>section");let v=null;
+ if(m&&P[m[1]]){v="v-prod";prodView(+m[1])}else if(h=="#/pago"){v="v-chk";chkView()}
+ secs.forEach(e=>e.hidden=v?e.id!=v:e.classList.contains("view"));
+ if(v)window.scrollTo(0,0);else if(h.length>1&&!h.startsWith("#/")){const t=document.getElementById(h.slice(1));t&&t.scrollIntoView()}}
+addEventListener("hashchange",route);
+document.addEventListener("click",e=>{const t=e.target;
+ const q=$("#qv"),cl=v=>Math.max(1,Math.min(20,parseInt(v)||1));
+ if(t.closest("[data-qm]"))q.value=cl(+q.value-1);else if(t.closest("[data-qp]"))q.value=cl(+q.value+1);
+ const a=t.closest("[data-addq]"),b=t.closest("[data-buy]");
+ if(a||b){const i=(a||b).dataset.addq||(b||a).dataset.buy;cart[i]=(cart[i]||0)+cl(q.value);save();if(b){ck.step=1;location.hash="#/pago"}else open(true)}
+ if(t.id=="back"){if(ck.step==2){ck.step=1;chkView()}else{location.hash="#catalogo";open(true)}window.scrollTo(0,0)}});
+document.addEventListener("change",e=>{const t=e.target;
+ if(t.name=="envio"){ck.envio=t.value;const f=t.form;Object.assign(ck.d,Object.fromEntries(new FormData(f)));chkView()}
+ if(t.name=="pago"){ck.pago=t.value;$("#cf").hidden=t.value!="card"}
+ if(t.closest("#f1")&&t.name&&t.name!="envio")ck.d[t.name]=t.value});
+document.addEventListener("input",e=>{const t=e.target;if(t.id=="cn")t.value=t.value.replace(/\D/g,"").slice(0,16).replace(/(\d{4})(?=\d)/g,"$1 ");if(t.id=="ce")t.value=t.value.replace(/\D/g,"").slice(0,4).replace(/(\d{2})(?=\d)/,"$1/")});
+document.addEventListener("submit",e=>{const f=e.target;
+ if(f.id=="f1"){e.preventDefault();Object.assign(ck.d,Object.fromEntries(new FormData(f)));ck.envio=ck.d.envio;ck.step=2;chkView();window.scrollTo(0,0)}
+ if(f.id=="f2"){e.preventDefault();const bt=$("#paybtn");bt.disabled=true;bt.innerHTML='<span class="spin"></span>Procesando pago…';
+  setTimeout(()=>{const ks=Object.keys(cart).filter(k=>P[k]),sb=subt(),sh=shipC();ck.order={n:"#FW-"+(100000+Math.floor(Math.random()*899999)),items:ks.map(k=>[k,cart[k]]),sb,sh,envio:ck.envio,pago:ck.pago,d:{...ck.d}};cart={};save();ck.step=3;chkView();window.scrollTo(0,0)},1400)}});
+route();
 </script></body></html>
