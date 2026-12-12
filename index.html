@@ -241,13 +241,8 @@ span.cur{display:inline-block!important;font-size:inherit!important;width:.42em;
 .agenda-x{position:absolute;top:10px;right:10px;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid var(--ash);background:#fff;color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
 
 /* Demos: cápsulas de vidrio azul con luz. Solo se anima transform y opacity (compuesto en GPU). */
-.demos-panel{padding:clamp(28px,5vw,72px)}
-.demos-panel .light i:nth-child(1){width:75%;height:55%;left:-15%;top:-15%;background:var(--blue);filter:blur(80px);opacity:.55}
-.demos-panel .light i:nth-child(2){width:65%;height:50%;right:-20%;bottom:-15%;background:var(--night);filter:blur(80px);opacity:.95}
-.demos-panel .light i:nth-child(3){width:9%;height:3.5%;right:10%;top:9%;background:var(--orange);filter:blur(16px);opacity:.5;transform:rotate(-18deg)}
-.demos-panel .sec-top h2{font-weight:400;color:var(--white)}
-.demos-panel .label{color:rgba(255,255,255,.6)}
-.demos-lead{color:rgba(255,255,255,.7);max-width:60ch;margin-bottom:48px}
+#demos{background:var(--white)}
+.demos-lead{color:var(--muted);max-width:60ch;margin-bottom:56px}
 .caps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 36px;padding-bottom:36px}
 .cap{--rot:-.8deg;--fd:-1s;--fs:7s;--d:0s;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:152px;padding:28px 36px 28px 56px;border-radius:999px;color:var(--white);
   background:radial-gradient(90% 170% at 8% -35%,rgba(103,186,244,.5),transparent 55%),radial-gradient(70% 150% at 100% 135%,rgba(46,95,255,.55),transparent 62%),linear-gradient(165deg,#0E1B6B 0%,#070C2E 58%,#050718 100%);
@@ -286,8 +281,8 @@ span.cur{display:inline-block!important;font-size:inherit!important;width:.42em;
   .cap:hover .cap-go{background:var(--orange);border-color:var(--orange);color:var(--ink)}
   .cap:hover .cap-go i{transform:translate(3px,-3px)}
 }
-@media (max-width:900px){.caps{grid-template-columns:1fr;gap:22px;padding-bottom:8px}.cap:nth-child(even){margin-top:0}.cap{--rot:0deg;min-height:136px;padding:24px 28px 24px 40px}.cap p{max-width:none}}
-@media (max-width:480px){.cap{padding:22px 22px 22px 32px;gap:14px}.cap-go{width:46px;height:46px}}
+@media (max-width:900px){.caps{grid-template-columns:1fr;gap:40px;padding-bottom:12px}.cap:nth-child(even){margin-top:0}.cap{--rot:0deg;min-height:168px;padding:32px 28px 32px 52px;border-radius:84px}.cap p{max-width:none}}
+@media (max-width:480px){.cap{padding:32px 24px 32px 48px;gap:18px;border-radius:72px}.cap-go{width:46px;height:46px}.cap h3{font-size:26px}.cap .tag{font-size:11px}.cap-text{gap:8px}}
 
 /* Celulares y pantallas táctiles: sin desenfoque de fondo (repinta en cada frame de scroll) */
 @media (hover:none),(max-width:860px){
@@ -378,10 +373,7 @@ span.cur{display:inline-block!important;font-size:inherit!important;width:.42em;
 </section>
 
 <section id="demos" class="rule">
-  <div class="wrap">
-    <div class="panel demos-panel" id="demos-panel">
-      <div class="light" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="grain" aria-hidden="true"></div>
+  <div class="wrap demos-panel" id="demos-panel">
       <div class="sec-top"><h2>Demos para probar</h2><span class="label">Demos</span></div>
       <p class="demos-lead">Cuatro ejemplos funcionando, con negocios ficticios, para que veas qué podemos construir para el tuyo. Haz clic y pruébalos.</p>
       <div class="caps">
@@ -406,7 +398,6 @@ span.cur{display:inline-block!important;font-size:inherit!important;width:.42em;
         <span class="cap-go" aria-hidden="true"><i>↗</i></span><span class="vh">Ver demo</span>
       </a>
       </div>
-    </div>
   </div>
 </section>
 <div class="wrap" id="sobre-nosotros">
